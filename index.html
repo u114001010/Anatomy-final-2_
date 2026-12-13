@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>解剖學跑台總題庫 (265題)｜分章節・嚴格拼字・錯題字卡</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, sans-serif; background: #f3f6f5; color: #183b35; margin: 0; padding: 20px; }
+  .container { max-width: 780px; margin: 0 auto; background: #fff; padding: 24px 30px; border-radius: 14px; box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+  h1 { margin-top: 0; font-size: 22px; border-bottom: 2px solid #e6ecea; padding-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; align-items: center; }
+  .filter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; background: #f8faf9; padding: 14px; border-radius: 10px; border: 1px solid #d5e0dd; margin-bottom: 14px; }
+  .filter-item { display: flex; flex-direction: column; gap: 5px; font-size: 13.5px; font-weight: 700; color: #183b35; }
+  select, input[type="number"], input[type="text"], button { font: inherit; padding: 8px 12px; border-radius: 8px; border: 1px solid #b8c7c3; }
+  select, input[type="number"], input[type="text"] { background: #fff; width: 100%; }
+  button { background: #183b35; color: #fff; border: none; cursor: pointer; font-weight: 600; transition: 0.15s; }
+  button:hover:not(:disabled) { background: #26574e; }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  button.secondary { background: #e6ecea; color: #183b35; }
+  button.secondary:hover:not(:disabled) { background: #d5e0dd; }
+  button.accent { background: #b85d19; color: #fff; }
+  button.accent:hover:not(:disabled) { background: #9a4c12; }
+  button.danger { background: #f8d7da; color: #721c24; }
+  button.danger:hover:not(:disabled) { background: #f1b0b7; }
+
+  .badge { display: inline-block; background: #e6ecea; padding: 4px 10px; border-radius: 6px; font-size: 13.5px; font-weight: 600; }
+  .badge.warn { background: #fff3cd; color: #856404; border: 1px solid #ffeeba; }
+  .quiz-img { width: 100%; max-height: 410px; object-fit: contain; background: #fafafa; border: 1px solid #eee; border-radius: 10px; margin: 10px 0 18px; }
+
+  /* 四選一按鈕 */
+  .options { display: grid; gap: 10px; }
+  .opt-btn { text-align: left; background: #f8faf9; color: #183b35; border: 2px solid #d5e0dd; padding: 12px 16px; border-radius: 10px; font-size: 17px; }
+  .opt-btn:hover:not(:disabled) { border-color: #183b35; background: #eef4f2; }
+  .opt-btn.correct { background: #d4edda; border-color: #28a745; color: #155724; }
+  .opt-btn.wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+
+  /* 嚴格拼字區 */
+  .spelling-box { display: flex; gap: 10px; margin-top: 8px; }
+  .spelling-input { flex: 1; font-size: 18px; padding: 12px 16px; border: 2px solid #b8c7c3; border-radius: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .spelling-input:focus { outline: none; border-color: #183b35; }
+  .spelling-input.correct { background: #d4edda; border-color: #28a745; color: #155724; }
+  .spelling-input.wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+
+  .feedback { margin-top: 16px; font-weight: bold; font-size: 17px; min-height: 26px; line-height: 1.5; }
+
+  /* 詳解卡片 */
+  .detail-card { margin-top: 12px; padding: 14px 18px; background: #f0f7f5; border-left: 5px solid #183b35; border-radius: 8px; font-size: 15px; line-height: 1.65; color: #183b35; }
+  .detail-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; border-bottom: 1px solid #d5e0dd; padding-bottom: 6px; }
+  .zh-title { font-weight: 700; font-size: 16.5px; color: #0f2924; }
+  .note-tag { background: #183b35; color: #fff; font-size: 12px; padding: 3px 9px; border-radius: 4px; font-weight: 600; }
+  .detail-body { white-space: pre-line; margin: 0; }
+
+  /* 結算錯題卡片 */
+  .wrong-card { display: flex; gap: 16px; border: 1px solid #e0e0e0; border-radius: 10px; padding: 14px; margin-bottom: 14px; align-items: flex-start; background: #fffafa; }
+  .wrong-card img { width: 130px; height: 130px; object-fit: contain; border-radius: 6px; background: #fff; border: 1px solid #eee; flex-shrink: 0; }
+
+  /* 字卡樣式 */
+  .flashcard {
+    border: 2px solid #d5e0dd;
+    border-radius: 14px;
+    background: #fcfdfd;
+    padding: 20px;
+    min-height: 430px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    user-select: none;
+    transition: border-color 0.15s, background-color 0.15s;
+    text-align: center;
+  }
+  .flashcard:hover { border-color: #183b35; }
+  .flashcard.flipped { background: #eef4f2; border-color: #183b35; }
+  .fc-answer { font-size: 26px; font-weight: 800; color: #183b35; margin: 14px 0 4px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .fc-zh { font-size: 18px; font-weight: 700; color: #2b7a78; margin-bottom: 6px; }
+  .fc-desc { font-size: 14px; color: #263834; text-align: left; background: #fff; padding: 10px 14px; border-radius: 8px; border: 1px solid #d5e0dd; margin-top: 10px; white-space: pre-line; line-height: 1.55; max-width: 100%; }
+  .fc-hint { font-size: 13px; color: #6c857e; margin-top: 14px; }
+
+  .hidden { display: none !important; }
+  .box-panel { background: #f8faf9; border: 1px solid #e0e8e5; border-radius: 10px; padding: 14px 18px; margin-top: 14px; }
+
+  /* 個人筆記區 */
+  .user-note-box { margin-top: 14px; padding-top: 12px; border-top: 1px dashed #b8c7c3; }
+  .user-note-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 13px; font-weight: 700; color: #1f4e46; }
+  .user-note-textarea { width: 100%; font-family: inherit; font-size: 14px; line-height: 1.5; padding: 8px 10px; border: 1px solid #c5d4d0; border-radius: 8px; background: #fff; min-height: 62px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>
+    <span>🩺 解剖學跑台總題庫 (265題)</span>
+    <span class="badge warn" id="saved-wrong-badge">累積錯題：0 題</span>
+  </h1>
+
+  <!-- 1. 設定區 -->
+  <div id="setup-panel">
+    <div class="filter-grid">
+      <div class="filter-item">
+        <label for="pool-source-select">1. 題庫來源</label>
+        <select id="pool-source-select" onchange="onSourceOrMajorChange()">
+          <option value="ALL">📚 全部總題庫 (265 題)</option>
+          <option value="WRONG_ONLY">🔥 僅限累積錯題 (0 題)</option>
+        </select>
+      </div>
+
+      <div class="filter-item">
+        <label for="major-select">2. 大章節</label>
+        <select id="major-select" onchange="onMajorChange()">
+          <option value="ALL">全部大章節 (混合練習)</option>
+        </select>
+      </div>
+
+      <div class="filter-item">
+        <label for="minor-select">3. 小章節</label>
+        <select id="minor-select" onchange="updateFilteredCount()">
+          <option value="ALL">全部小章節 (混合練習)</option>
+        </select>
+      </div>
+
+      <div class="filter-item">
+        <label for="mode-select">4. 作答模式</label>
+        <select id="mode-select">
+          <option value="mc">四選一選擇題</option>
+          <option value="spell">⌨️ 手打嚴格拼字 (不容錯)</option>
+        </select>
+      </div>
+
+      <div class="filter-item">
+        <label for="num-input">5. 練習題數（符合條件：<span id="matched-count-label">265</span> 題）</label>
+        <input type="number" id="num-input" value="20" min="1" max="265">
+      </div>
+    </div>
+
+    <div class="controls">
+      <button onclick="startQuiz(false)">🚀 開始測驗</button>
+      <button class="accent" id="open-fc-btn" onclick="startFlashcards('FILTERED_WRONG')">🗂️ 篩選條件的錯題字卡</button>
+      <button class="secondary" onclick="openDirectory()">📖 瀏覽分章節總表 & 錯題庫</button>
+      <button class="danger" id="clear-wrong-btn" onclick="clearAllSavedWrong()">🗑️ 清空錯題</button>
+    </div>
+
+    <div class="box-panel" style="font-size:13.5px; color:#3d5750; line-height:1.65;">
+      <b>📌 使用說明與快捷鍵：</b><br>
+      • <b>分章節與混合自由切換</b>：可選「全部大章節」不限範圍混合刷題，或指定「頭部 → 顏面表淺」等單一小章節練習；切換為「🔥 僅限累積錯題」時，大／小章節選單會自動顯示各章節目前剩餘的錯題數。<br>
+      • <b>四選一模式</b>：鍵盤按 <b>1 ~ 4</b> 快速作答，按 <b>Enter</b> 下一題。<br>
+      • <b>手打嚴格拼字 (不容錯)</b>：須完全符合標準英文拼寫（含縮寫句點如 <code>a.</code>、<code>v.</code>、<code>n.</code>、<code>lig.</code>、<code>br.</code>、逗號與單字間空格，僅忽略前後空白），按 <b>Enter</b> 送出／下一題。
+    </div>
+  </div>
+
+  <!-- 2. 作答區 -->
+  <div id="quiz-panel" class="hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <span class="badge" id="progress-text">第 1 / 20 題</span>
+      <span class="badge" id="mode-badge">四選一</span>
+      <span class="badge" id="region-text">大章節｜小章節</span>
+    </div>
+    <img id="q-img" class="quiz-img" src="" alt="解剖圖片">
+
+    <!-- 四選一選項區 -->
+    <div class="options" id="options-box"></div>
+
+    <!-- 手打嚴格拼字區 -->
+    <div id="spelling-box" class="hidden">
+      <div class="spelling-box">
+        <input type="text" id="spell-input" class="spelling-input" placeholder="請輸入完整英文名稱（嚴格比對大小寫、空格與句點）..." autocomplete="off" spellcheck="false">
+        <button id="spell-submit-btn" onclick="checkSpellingAnswer()">送出答案</button>
+      </div>
+    </div>
+
+    <div class="feedback" id="feedback-text"></div>
+
+    <!-- 詳解與個人筆記區 -->
+    <div id="detail-box" class="detail-card hidden">
+      <div class="detail-header">
+        <span class="zh-title" id="detail-zh"></span>
+        <span class="note-tag" id="detail-note"></span>
+      </div>
+      <div class="detail-body" id="detail-desc"></div>
+      <div class="user-note-box">
+        <div class="user-note-header">
+          <span>📝 我的補充筆記（自動儲存）</span>
+          <span id="user-note-status" style="font-size:12px; color:#2e7d32;"></span>
+        </div>
+        <textarea id="user-note-input" class="user-note-textarea" placeholder="在此輸入易混淆點、口訣或筆記..."></textarea>
+      </div>
+    </div>
+
+    <div style="margin-top: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+      <button class="secondary" onclick="finishQuiz()">提前交卷看結算</button>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button id="remove-mastered-btn" class="secondary hidden" onclick="removeCurrentFromSaved()">✅ 已學會，移出累積錯題</button>
+        <button id="next-btn" class="hidden" onclick="nextQuestion()">下一題 ➔</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. 結算與錯題本區 -->
+  <div id="result-panel" class="hidden">
+    <h2 id="score-summary"></h2>
+    <div class="controls">
+      <button onclick="resetToSetup()">🏠 回主畫面</button>
+      <button id="retry-wrong-btn" class="accent" onclick="startQuiz(true)">🔁 只重考本次錯題</button>
+      <button id="session-fc-btn" class="secondary" onclick="startFlashcards('SESSION')">🗂️ 本次錯題轉字卡</button>
+      <button id="download-btn" class="secondary" onclick="downloadWrongNotes()">💾 下載本次錯題 (.txt)</button>
+    </div>
+    <div id="wrong-list"></div>
+  </div>
+
+  <!-- 4. 字卡複習區 -->
+  <div id="flashcard-panel" class="hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12px; flex-wrap:wrap; gap:8px;">
+      <span class="badge" id="fc-progress">字卡 1 / 10</span>
+      <span class="badge" id="fc-region">大章節｜小章節</span>
+      <button class="secondary" style="padding:5px 12px; font-size:13.5px;" onclick="shuffleFlashcards()">🔀 隨機洗牌</button>
+    </div>
+
+    <div id="flashcard-box" class="flashcard" onclick="flipFlashcard()">
+      <img id="fc-img" class="quiz-img" style="max-height:310px; margin:0;" src="" alt="字卡圖片">
+      <div id="fc-back" class="hidden" style="width:100%;">
+        <div class="fc-answer" id="fc-answer-text"></div>
+        <div class="fc-zh" id="fc-zh-text"></div>
+        <div style="font-size:13px; color:#526b64;" id="fc-source-text"></div>
+        <div class="fc-desc hidden" id="fc-desc-text"></div>
+      </div>
+      <div class="fc-hint" id="fc-hint-text">👆 點擊卡片或按 [空白鍵 Space] 翻面看答案</div>
+    </div>
+
+    <div class="controls" style="justify-content: space-between; margin-top: 16px;">
+      <button class="secondary" onclick="prevFlashcard()">⬅ 上一張</button>
+      <button class="secondary" id="fc-mastered-btn" onclick="markFlashcardMastered()">✅ 已熟記 (移出錯題庫)</button>
+      <button onclick="nextFlashcard()">下一張 ➔</button>
+    </div>
+    <div style="text-align: center; margin-top: 10px;">
+      <button class="secondary" onclick="resetToSetup()">🏠 結束字卡並回主畫面</button>
+    </div>
+  </div>
+
+  <!-- 5. 分章節總表 & 錯題檢視區 -->
+  <div id="directory-panel" class="hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:2px solid #e6ecea; padding-bottom:10px; margin-bottom:14px;">
+      <h2 style="margin:0; font-size:19px;">📖 分章節總題庫與錯題檢視</h2>
+      <button class="secondary" onclick="resetToSetup()">🏠 回主畫面</button>
+    </div>
+
+    <div class="controls">
+      <select id="dir-major-select" onchange="onDirMajorChange()" style="width:auto;">
+        <option value="ALL">全部大章節</option>
+      </select>
+      <select id="dir-minor-select" onchange="renderDirectory()" style="width:auto;">
+        <option value="ALL">全部小章節</option>
+      </select>
+      <input type="text" id="dir-search" placeholder="搜尋英文、中文或出處..." oninput="renderDirectory()" style="flex:1; min-width:160px;">
+      <label style="font-size:14px; display:flex; align-items:center; gap:5px; cursor:pointer; font-weight:600;">
+        <input type="checkbox" id="dir-only-wrong" onchange="renderDirectory()"> 只看累積錯題
+      </label>
+    </div>
+    <div id="directory-list"></div>
+  </div>
+</div>
+
+<script>
+// 題庫 1（骨盆與會陰、下肢 - 138題）
+const DATA_PART1 = [{"id": "001", "category": "骨盆與會陰", "region": "骨盆壁與骨盆底", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/f45cd721ea55134dd0ee.jpg", "answer": "sacrospinous lig.", "source": "[PP] 2013 Lab1 VB"}, {"id": "002", "category": "骨盆與會陰", "region": "骨盆壁與骨盆底", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/e148a2750a41fcf48dfc.jpg", "answer": "tendinous arch", "source": "[PP] 2015 Lab5 VB"}, {"id": "003", "category": "骨盆與會陰", "region": "骨盆壁與骨盆底", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/56f379ea01a48d1e5208.jpg", "answer": "levator ani", "source": "[PP] 2015 Lab5 VB"}, {"id": "004", "category": "骨盆與會陰", "region": "骨盆壁與骨盆底", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/9e2e0ad942404e4146b2.jpg", "answer": "coccygeus", "source": "[PP] 2015 Lab5 VB"}, {"id": "005", "category": "骨盆與會陰", "region": "骨盆壁與骨盆底", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/ac67e73bb8495b20dbe3.jpg", "answer": "piriformis", "source": "[PP] 2015 Lab5 VB"}, {"id": "006", "category": "骨盆與會陰", "region": "骨盆壁與骨盆底", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/62ebcf265e853a14a5b9.jpg", "answer": "obturator internus", "source": "[PP] 2015 Lab5 VB"}, {"id": "007", "category": "骨盆與會陰", "region": "骨盆血管與神經", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/bf9c967c28ede6074f00.jpg", "answer": "common iliac a.", "source": "[PP] 2015 Lab5 VB"}, {"id": "008", "category": "骨盆與會陰", "region": "骨盆血管與神經", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/a82fb010f98c781132a8.jpg", "answer": "common iliac v.", "source": "[PP] 2015 Lab5 VB"}, {"id": "009", "category": "骨盆與會陰", "region": "骨盆血管與神經", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/acf625457549cbf1b101.jpg", "answer": "external iliac a.", "source": "[PP] 2015 Lab5 VB"}, {"id": "010", "category": "骨盆與會陰", "region": "骨盆血管與神經", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/aba9224c0c61538e8304.jpg", "answer": "internal iliac v.", "source": "[PP] 2015 Lab5 VB"}, {"id": "011", "category": "骨盆與會陰", "region": "骨盆血管與神經", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/af2070bd52b91da4d916.jpg", "answer": "iliolumbar a.", "source": "[PP] 2015 Lab5 VB"}, {"id": "012", "category": "骨盆與會陰", "region": "骨盆血管與神經", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/20527ba24b9123aa8085.jpg", "answer": "lateral sacral a.", "source": "[PP] 2015 Lab5 VB"}, {"id": "013", "category": "骨盆與會陰", "region": "骨盆血管與神經", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/9ef362efbb65f703a87d.jpg", "answer": "superior gluteal a.", "source": "[PP] Lab 5 VB"}, {"id": "014", "category": "骨盆與會陰", "region": "骨盆血管與神經", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/80383ae21e472f690c8a.jpg", "answer": "obturator a.", "source": "[PP] 2015 Lab5 VB"}, {"id": "015", "category": "骨盆與會陰", "region": "骨盆血管與神經", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/6b3b70c0c6b24dd2b628.jpg", "answer": "internal pudendal a.", "source": "[PP] 2015 Lab5 VB"}, {"id": "016", "category": "骨盆與會陰", "region": "骨盆血管與神經", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/2ca2311d48815dbb90a3.jpg", "answer": "internal pudendal a.", "source": "[PP] 2014 Lab1 VB"}, {"id": "017", "category": "骨盆與會陰", "region": "骨盆血管與神經", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/00a05e736481f41b80f5.jpg", "answer": "lumbosacral trunk", "source": "[PP] Lab 5 VB"}, {"id": "018", "category": "骨盆與會陰", "region": "骨盆血管與神經", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/f4fd61af5fe800d3b7a5.jpg", "answer": "obturator n.", "source": "[PP] Lab 5 VB"}, {"id": "019", "category": "骨盆與會陰", "region": "骨盆血管與神經", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/a8b3537cccf36269c257.jpg", "answer": "pudendal n.", "source": "[PP] 2013 Lab1 VB"}, {"id": "020", "category": "骨盆與會陰", "region": "膀胱與男性生殖器", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/b56633e11e1a06b3ed70.jpg", "answer": "urinary bladder", "source": "[PP] 2015 Lab5 VB"}, {"id": "021", "category": "骨盆與會陰", "region": "膀胱與男性生殖器", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/b52dd636d716d6d017e4.jpg", "answer": "trigone", "source": "[PP] 2015 Lab5 VB"}, {"id": "022", "category": "骨盆與會陰", "region": "膀胱與男性生殖器", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/9f7c81b39f22a27b4e2b.jpg", "answer": "ductus deferens", "source": "[PP] Lab 5 VB"}, {"id": "023", "category": "骨盆與會陰", "region": "膀胱與男性生殖器", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/e04edae4b7edba9c653d.jpg", "answer": "seminal gland", "source": "[PP] 2015 Lab5 VB"}, {"id": "024", "category": "骨盆與會陰", "region": "膀胱與男性生殖器", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/778958a3f4279e360fb8.jpg", "answer": "ejaculatory duct", "source": "[PP] 2015 Lab5 VB"}, {"id": "025", "category": "骨盆與會陰", "region": "膀胱與男性生殖器", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/8e4917730958a0ad4daf.jpg", "answer": "prostate gland", "source": "[PP] 2015 Lab5 VB"}, {"id": "026", "category": "骨盆與會陰", "region": "膀胱與男性生殖器", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/7565bc7c2c1c429e7b1e.jpg", "answer": "prostatic urethra", "source": "[PP] 2015 Lab5 VB"}, {"id": "027", "category": "骨盆與會陰", "region": "女性生殖器", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/18ef3e20dce532fcd454.jpg", "answer": "ovary", "source": "[PP] Lab 5 VB"}, {"id": "028", "category": "骨盆與會陰", "region": "女性生殖器", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/04264a65e93299e85654.jpg", "answer": "ovarian lig.", "source": "[PP] Lab 5 VB"}, {"id": "029", "category": "骨盆與會陰", "region": "女性生殖器", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/b979f71a0b4bfa6949dc.jpg", "answer": "infundibulum", "source": "[PP] 2015 Lab5 VB"}, {"id": "030", "category": "骨盆與會陰", "region": "女性生殖器", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/50c6b78999ff2bf69c5b.jpg", "answer": "uterus", "source": "[PP] 2015 Lab5 VB"}, {"id": "031", "category": "骨盆與會陰", "region": "女性生殖器", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/542b4ffec77e154e1340.jpg", "answer": "cervix", "source": "[PP] 2015 Lab5 VB"}, {"id": "032", "category": "骨盆與會陰", "region": "女性生殖器", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/572f28c840913d1d0abc.jpg", "answer": "vagina", "source": "[PP] 2015 Lab4 VB"}, {"id": "033", "category": "骨盆與會陰", "region": "會陰", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/81a1e25e039a3e116111.jpg", "answer": "external anal sphincter", "source": "[PP] 2015 Lab1 VB"}, {"id": "034", "category": "骨盆與會陰", "region": "會陰", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/90a83c914ae416e989d6.jpg", "answer": "ischiocavernosus", "source": "[PP] 2013 Lab4 VB"}, {"id": "035", "category": "骨盆與會陰", "region": "會陰", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/23ccf957672521bbc855.jpg", "answer": "bulbospongiosus", "source": "[PP] 2014 Lab4 VB"}, {"id": "036", "category": "骨盆與會陰", "region": "會陰", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/51c6d5ea34187d3997a5.jpg", "answer": "corpus cavernosum", "source": "[PP] 2015 Lab4 VB"}, {"id": "037", "category": "骨盆與會陰", "region": "會陰", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/f242b4df76e48b0e3b75.jpg", "answer": "corpus spongiosum", "source": "[PP] 2015 Lab4 VB"}, {"id": "038", "category": "骨盆與會陰", "region": "會陰", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/0b1b34079fc835a1997b.jpg", "answer": "penile urethra", "source": "[PP] 2015 Lab5 VB"}, {"id": "039", "category": "骨盆與會陰", "region": "會陰", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/d357b9dab3c48f5ece87.jpg", "answer": "glans of penis", "source": "[PP] 2015 Lab4 VB"}, {"id": "040", "category": "骨盆與會陰", "region": "會陰", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/6636fd7b5de64974a62b.jpg", "answer": "dorsal a. of penis", "source": "[PP] 2015 Lab4 VB"}, {"id": "041", "category": "骨盆與會陰", "region": "會陰", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/e4346e91dbe3aea041ee.jpg", "answer": "clitoris", "source": "[PP] 2015 Lab4 VB"}, {"id": "042", "category": "骨盆與會陰", "region": "會陰", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/f202ee5c09950290c43b.jpg", "answer": "labium minora", "source": "[PP] 2015 Lab4 VB"}, {"id": "043", "category": "下肢", "region": "臀部", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/b873a43cf7db5d407725.jpg", "answer": "gluteus maximus", "source": "[LL] 2015 Lab1 VB"}, {"id": "044", "category": "下肢", "region": "臀部", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/4ca887d8466b54cf9f84.jpg", "answer": "inferior clunial n.", "source": "[LL] 2015 Lab1 VB"}, {"id": "045", "category": "下肢", "region": "臀部", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/6db575152d9e63df4d30.jpg", "answer": "gluteus medius", "source": "[LL] 2014 Lab1 VB"}, {"id": "046", "category": "下肢", "region": "臀部", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/bbae407ec73eba8265db.jpg", "answer": "gluteus minimus", "source": "[LL] 2013 Lab1 VB"}, {"id": "047", "category": "下肢", "region": "臀部", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/e24b9bff7db7bbc191d8.jpg", "answer": "superior gluteal n.", "source": "[LL] 2015 Lab1 VB"}, {"id": "048", "category": "下肢", "region": "臀部", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/277df59078105db7b103.jpg", "answer": "superior gluteal a.", "source": "[LL] 2015 Lab1 VB"}, {"id": "049", "category": "下肢", "region": "臀部", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/e2c430edf10f89913008.jpg", "answer": "inferior gluteal a.", "source": "[LL] Lab1 VB"}, {"id": "050", "category": "下肢", "region": "臀部", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/7f03efd130e9296a8ec2.jpg", "answer": "piriformis", "source": "[LL] Lab1 VB"}, {"id": "051", "category": "下肢", "region": "臀部", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/e97779aa287c03c69960.jpg", "answer": "superior gemellus", "source": "[LL] 2015 Lab1 VB"}, {"id": "052", "category": "下肢", "region": "臀部", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/74ea25b32b76935379dc.jpg", "answer": "obturator internus", "source": "[LL] 2014 Lab1 VB"}, {"id": "053", "category": "下肢", "region": "臀部", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/08b16c2294b614d505d7.jpg", "answer": "quadratus femoris", "source": "[LL] 2015 Lab1 VB"}, {"id": "054", "category": "下肢", "region": "臀部", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/539724c2e43d1e6b6f43.jpg", "answer": "sacrotuberous lig.", "source": "[LL] 2015 Lab1 VB"}, {"id": "055", "category": "下肢", "region": "臀部", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/df0d084da813a157f0eb.jpg", "answer": "sciatic n.", "source": "[LL] Lab1 VB"}, {"id": "056", "category": "下肢", "region": "大腿前側", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/499580eabde08e3afbcb.jpg", "answer": "tensor fasciae latae", "source": "[LL] 2015 Lab1 VB"}, {"id": "057", "category": "下肢", "region": "大腿前側", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/c27a6b0c47e794f5e131.jpg", "answer": "iliotibial tract", "source": "[LL] 2015 Lab1 VB"}, {"id": "058", "category": "下肢", "region": "大腿前側", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/dda0e6ec5d1d8a139c0d.jpg", "answer": "sartorius", "source": "[LL] 2014 Lab3 VB"}, {"id": "059", "category": "下肢", "region": "大腿前側", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/98c99a69cc926c8cac82.jpg", "answer": "iliopsoas", "source": "[LL] 2015 Lab3 VB"}, {"id": "060", "category": "下肢", "region": "大腿前側", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/ae6d7625c6304284bedf.jpg", "answer": "great saphenous v.", "source": "[LL] 2015 Lab3 VB"}, {"id": "061", "category": "下肢", "region": "大腿前側", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/b61907a8ebcffed09bbc.jpg", "answer": "femoral n.", "source": "[LL] 2015 Lab3 VB"}, {"id": "062", "category": "下肢", "region": "大腿前側", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/e4a68a78c0a94e5f910b.jpg", "answer": "femoral a.", "source": "[LL] 2015 Lab3 VB"}, {"id": "063", "category": "下肢", "region": "大腿前側", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/337309f7a53090e5c389.jpg", "answer": "deep femoral a.", "source": "[LL] 2015 Lab3 VB"}, {"id": "064", "category": "下肢", "region": "大腿前側", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/bc1e93b048ceecb48ee2.jpg", "answer": "lateral circumflex femoral a.", "source": "[LL] 2015 Lab3 VB"}, {"id": "065", "category": "下肢", "region": "大腿前側", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/d8211bf96f4560c79994.jpg", "answer": "medial circumflex femoral a.", "source": "[LL] 2013 Lab3 VB"}, {"id": "066", "category": "下肢", "region": "大腿前側", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/b4459ae9a7b961bf58c8.jpg", "answer": "rectus femoris", "source": "[LL] 2015 Lab3 VB"}, {"id": "067", "category": "下肢", "region": "大腿前側", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/f73c8b465899bef6a268.jpg", "answer": "vastus lateralis", "source": "[LL] 2015 Lab3 VB"}, {"id": "068", "category": "下肢", "region": "大腿前側", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/9203acc1ca9f2b4f0613.jpg", "answer": "vastus medialis", "source": "[LL] 2015 Lab3 VB"}, {"id": "069", "category": "下肢", "region": "大腿前側", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/5ce7d6282c80bc39642e.jpg", "answer": "vastus intermedius", "source": "[LL] 2015 Lab3 VB"}, {"id": "070", "category": "下肢", "region": "大腿內側", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/a67b91a53181566b4811.jpg", "answer": "pectineus", "source": "[LL] 2015 Lab3 VB"}, {"id": "071", "category": "下肢", "region": "大腿內側", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/b1848cd5bc57ae39f724.jpg", "answer": "adductor longus", "source": "[LL] 2015 Lab3 VB"}, {"id": "072", "category": "下肢", "region": "大腿內側", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/733416d68edbf2e7dca2.jpg", "answer": "adductor brevis", "source": "[LL] 2015 Lab3 VB"}, {"id": "073", "category": "下肢", "region": "大腿內側", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/a7a5fa0a554ec108ef1e.jpg", "answer": "adductor magnus", "source": "[LL] 2015 Lab3 VB"}, {"id": "074", "category": "下肢", "region": "大腿內側", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/0dfc9994b6aa5c2d74d1.jpg", "answer": "gracilis", "source": "[LL] 2015 Lab3 VB"}, {"id": "075", "category": "下肢", "region": "大腿內側", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/37c53912818b16ee8abf.jpg", "answer": "anterior br. of obturator n.", "source": "[LL] 2015 Lab3 VB"}, {"id": "076", "category": "下肢", "region": "大腿內側", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/28f322c6147f44d65ae4.jpg", "answer": "obturator externus", "source": "[LL] 2013 Lab3 VB"}, {"id": "077", "category": "下肢", "region": "大腿後側與膕窩", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/bc88994974d6720aabd2.jpg", "answer": "biceps femoris, long head", "source": "[LL] 2015 Lab1 VB"}, {"id": "078", "category": "下肢", "region": "大腿後側與膕窩", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/b64ef5c56dd37c56436f.jpg", "answer": "biceps femoris, short head", "source": "[LL] 2013 Lab1 VB"}, {"id": "079", "category": "下肢", "region": "大腿後側與膕窩", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/527dee9a98d7e312c1f7.jpg", "answer": "semitendinosus", "source": "[LL] Lab1 VB"}, {"id": "080", "category": "下肢", "region": "大腿後側與膕窩", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/74a578f0f7904f763fea.jpg", "answer": "semimembranosus", "source": "[LL] 2015 Lab1 VB"}, {"id": "081", "category": "下肢", "region": "大腿後側與膕窩", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/4b960c9dc36a69ec1611.jpg", "answer": "tibial n.", "source": "[LL] 2015 Lab1 VB"}, {"id": "082", "category": "下肢", "region": "大腿後側與膕窩", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/0b76111dc34001053490.jpg", "answer": "common fibular n.", "source": "[LL] 2014 Lab1 VB"}, {"id": "083", "category": "下肢", "region": "大腿後側與膕窩", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/1b699835a16af3c709fa.jpg", "answer": "popliteal v.", "source": "[LL] 2015 Lab 5 VB"}, {"id": "084", "category": "下肢", "region": "大腿後側與膕窩", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/d0a7df32ea97af0c9b65.jpg", "answer": "popliteus", "source": "[LL] Lab 5 VB"}, {"id": "085", "category": "下肢", "region": "大腿後側與膕窩", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/2b53916175eb2939a3f7.jpg", "answer": "plantaris", "source": "[LL] Lab 5 VB"}, {"id": "086", "category": "下肢", "region": "膝關節", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/a02813b79a4fe5f2da60.jpg", "answer": "patellar lig.", "source": "[LL] 2014 Lab6 VB"}, {"id": "087", "category": "下肢", "region": "膝關節", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/954146abb6b7821cc5d8.jpg", "answer": "tibial collateral lig.", "source": "[LL] 2013 Lab6 VB"}, {"id": "088", "category": "下肢", "region": "膝關節", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/4883e26a83468422368f.jpg", "answer": "fibular collateral lig.", "source": "[LL] 2015 Lab6 VB"}, {"id": "089", "category": "下肢", "region": "膝關節", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/43f0cc4636da89bd3292.jpg", "answer": "anterior cruciate lig.", "source": "[LL] 2014 Lab6 VB"}, {"id": "090", "category": "下肢", "region": "膝關節", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/93e062e673869de8a21a.jpg", "answer": "posterior cruciate lig.", "source": "[LL] 2013 Lab6 VB"}, {"id": "091", "category": "下肢", "region": "膝關節", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/ebe9cf1ba6152801d767.jpg", "answer": "medial meniscus", "source": "[LL] 2015 Lab6 VB"}, {"id": "092", "category": "下肢", "region": "膝關節", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/af3ef21c0636a6799aaf.jpg", "answer": "lateral meniscus", "source": "[LL] 2015 Lab6 VB"}, {"id": "093", "category": "下肢", "region": "膝關節", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/a40afa6de1da5a15515a.jpg", "answer": "posterior meniscofemoral lig.", "source": "[LL] 2015 Lab6 VB"}, {"id": "094", "category": "下肢", "region": "小腿前側與外側", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/24ce1a375fe47d1a9514.jpg", "answer": "tibialis anterior", "source": "[LL] Lab 5 VB"}, {"id": "095", "category": "下肢", "region": "小腿前側與外側", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/e7c3a1b7af253f600125.jpg", "answer": "extensor hallucis longus", "source": "[LL] Lab 5 VB"}, {"id": "096", "category": "下肢", "region": "小腿前側與外側", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/6bec0680a3616d4bf9be.jpg", "answer": "extensor digitorum longus", "source": "[LL] 2015 Lab 5 VB"}, {"id": "097", "category": "下肢", "region": "小腿前側與外側", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/e930a81ff6c4c512a092.jpg", "answer": "fibularis tertius", "source": "[LL] 2015 Lab5 VB"}, {"id": "098", "category": "下肢", "region": "小腿前側與外側", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/82be89bdc233394d1e89.jpg", "answer": "anterior tibial a.", "source": "[LL] 2015 Lab5 VB"}, {"id": "099", "category": "下肢", "region": "小腿前側與外側", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/f5f3e830237cd18b5acd.jpg", "answer": "deep fibular n.", "source": "[LL] 2015 Lab5 VB"}, {"id": "100", "category": "下肢", "region": "小腿前側與外側", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/0a1e3d28675c8af77b76.jpg", "answer": "common fibular n.", "source": "[LL] 2015 Lab 5 VB"}, {"id": "101", "category": "下肢", "region": "小腿前側與外側", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/48480373b6eef29e6162.jpg", "answer": "fibularis longus", "source": "[LL] 2015 Lab 5 VB"}, {"id": "102", "category": "下肢", "region": "小腿前側與外側", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/b604b7d4fb176644f6e9.jpg", "answer": "fibularis brevis", "source": "[LL] Lab 5 VB"}, {"id": "103", "category": "下肢", "region": "小腿前側與外側", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/bda1651e7ecbaf38c326.jpg", "answer": "superficial fibular n.", "source": "[LL] Lab 5 VB"}, {"id": "104", "category": "下肢", "region": "小腿後側", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/3e463fd33c78b9b4cbb8.jpg", "answer": "gastrocnemius", "source": "[LL] Lab 5 VB"}, {"id": "105", "category": "下肢", "region": "小腿後側", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/d564bd4b43d3e688a84a.jpg", "answer": "soleus", "source": "[LL] 2015 Lab 5 VB"}, {"id": "106", "category": "下肢", "region": "小腿後側", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/976d35b0e935146736eb.jpg", "answer": "calcaneal tendon", "source": "[LL] 2015 Lab5 VB"}, {"id": "107", "category": "下肢", "region": "小腿後側", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/fb7a226c2087053060eb.jpg", "answer": "small saphenous v.", "source": "[LL] Lab 5 VB"}, {"id": "108", "category": "下肢", "region": "小腿後側", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/44cea690f0fe1de7692f.jpg", "answer": "sural n.", "source": "[LL] 2015 Lab 5 VB"}, {"id": "109", "category": "下肢", "region": "小腿後側", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/fe2166fce0430886996f.jpg", "answer": "tibial n.", "source": "[LL] 2015 Lab5 VB"}, {"id": "110", "category": "下肢", "region": "小腿後側", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/629b2ba65224dae456e6.jpg", "answer": "posterior tibial a.", "source": "[LL] 2015 Lab 5 VB"}, {"id": "111", "category": "下肢", "region": "小腿後側", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/0f0ee360da302ce8845e.jpg", "answer": "fibular a.", "source": "[LL] 2015 Lab 5 VB"}, {"id": "112", "category": "下肢", "region": "小腿後側", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/2e4c2ed6a16a40e042bd.jpg", "answer": "tibialis posterior", "source": "[LL] 2015 Lab5 VB"}, {"id": "113", "category": "下肢", "region": "小腿後側", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/db2d15fce8a959e31efd.jpg", "answer": "flexor digitorum longus", "source": "[LL] 2015 Lab 5 VB"}, {"id": "114", "category": "下肢", "region": "小腿後側", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/d7b91d8b8429ec650a92.jpg", "answer": "flexor hallucis longus", "source": "[LL] Lab 5 VB"}, {"id": "115", "category": "下肢", "region": "踝關節", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/bcdbdfba1d64b5cfa136.jpg", "answer": "deltoid lig.", "source": "[LL] Lab6 VB"}, {"id": "116", "category": "下肢", "region": "踝關節", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/3789b92f921ff04d1d99.jpg", "answer": "anterior talofibular lig.", "source": "[LL] Lab6 VB"}, {"id": "117", "category": "下肢", "region": "踝關節", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/45264eca198ac8241b71.jpg", "answer": "posterior talofibular lig.", "source": "[LL] 2015 Lab6 VB"}, {"id": "118", "category": "下肢", "region": "踝關節", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/958de0606556e2a2013c.jpg", "answer": "calcaneofibular lig.", "source": "[LL] 2015 Lab6 VB"}, {"id": "119", "category": "下肢", "region": "足背", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/b64bfdf55c3505b77b8e.jpg", "answer": "inferior extensor retinaculum", "source": "[LL] 2015 Lab 5 VB"}, {"id": "120", "category": "下肢", "region": "足背", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/0aba5e180d6fbadc61bb.jpg", "answer": "dorsal venous arch", "source": "[LL] Lab 5 VB"}, {"id": "121", "category": "下肢", "region": "足背", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/3961bae52eacaeadc104.jpg", "answer": "dorsalis pedis a.", "source": "[LL] 2015 Lab5 VB"}, {"id": "122", "category": "下肢", "region": "足背", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/5996067fabbdabae4323.jpg", "answer": "extensor digitorum brevis", "source": "[LL] Lab 5 VB"}, {"id": "123", "category": "下肢", "region": "足背", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/bedd36e0c757524f93cc.jpg", "answer": "extensor hallucis brevis", "source": "[LL] 2015 Lab 5 VB"}, {"id": "124", "category": "下肢", "region": "足底", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/6877a7f0563d8cbf9797.jpg", "answer": "abductor hallucis", "source": "[LL] Lab 5 VB"}, {"id": "125", "category": "下肢", "region": "足底", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/9184a079adc376fe4e2a.jpg", "answer": "flexor digitorum brevis", "source": "[LL] Lab 5 VB"}, {"id": "126", "category": "下肢", "region": "足底", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/ecdd44b59827a6b5b5f4.jpg", "answer": "abductor digiti minimi", "source": "[LL] 2015 Lab 5 VB"}, {"id": "127", "category": "下肢", "region": "足底", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/c6e193da96417147d6e7.jpg", "answer": "quadratus plantae", "source": "[LL] 2015 Lab 5 VB"}, {"id": "128", "category": "下肢", "region": "足底", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/da63c119792d40a67e21.jpg", "answer": "lumbrical", "source": "[LL] 2015 Lab 5 VB"}, {"id": "129", "category": "下肢", "region": "足底", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/0e1ad5350520f56bea81.jpg", "answer": "tendon of flexor digitorum longus", "source": "[LL] 2015 Lab 5 VB"}, {"id": "130", "category": "下肢", "region": "足底", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/0e4b7a4473f038bbd283.jpg", "answer": "tendon of flexor hallucis longus", "source": "[LL] 2015 Lab 5 VB"}, {"id": "131", "category": "下肢", "region": "足底", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/fda5e73a964b37be7548.jpg", "answer": "medial plantar n.", "source": "[LL] Lab 5 VB"}, {"id": "132", "category": "下肢", "region": "足底", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/858cbf29090ee7c423ea.jpg", "answer": "lateral plantar a.", "source": "[LL] Lab 5 VB"}, {"id": "133", "category": "下肢", "region": "足底", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/65b23258257526432a6a.jpg", "answer": "flexor hallucis brevis", "source": "[LL] Lab 5 VB"}, {"id": "134", "category": "下肢", "region": "足底", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/93667a52de4f8d6f46d4.jpg", "answer": "adductor hallucis", "source": "[LL] 2015 Lab 5 VB"}, {"id": "135", "category": "下肢", "region": "足底", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/3270bc502779f3140851.jpg", "answer": "flexor digiti minimi", "source": "[LL] 2015 Lab 5 VB"}, {"id": "136", "category": "下肢", "region": "足底", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/fd5a29b2b845ad9a53f9.jpg", "answer": "deep plantar arch", "source": "[LL] Lab 5 VB"}, {"id": "137", "category": "下肢", "region": "足底", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/211b01a3a978c34c4946.jpg", "answer": "tendon of fibularis longus", "source": "[LL] 2015 Lab 5 VB"}, {"id": "138", "category": "下肢", "region": "足底", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final1/images/d4e8974198cfe00d50ba.jpg", "answer": "long plantar lig.", "source": "[LL] 2015 Lab6 VB"}];
+
+// 題庫 2（頭部、頸部 - 127題，含中文名稱、共筆頁碼與詳解）
+const DATA_PART2 = [
+  {"id": "001", "category": "頭部", "region": "顏面表淺", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/0220b36bd005205874da.jpg", "answer": "orbicularis oculi", "source": "[Head] Lab3 VB", "zh": "眼輪匝肌", "noteRef": "Head 1 第 20 頁", "desc": "【神經支配】顏面神經 (Facial n., CN VII) 顳支 (Temporal br.) 與顴支 (Zygomatic br.)。\n【負責動作】眼瞼部 (Palpebral part) 負責輕閉眼（眨眼）；眼眶部 (Orbital part) 負責用力閉眼（瞇眼）。"},
+  {"id": "002", "category": "頭部", "region": "顏面表淺", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/86180fd24d22fb6d75f3.jpg", "answer": "procerus", "source": "[Head] 2015 Lab3 VB", "zh": "鼻眉肌（降眉間肌）", "noteRef": "Head 1 第 19 頁", "desc": "【神經支配】顏面神經 (Facial n., CN VII) 顳支 (Temporal br.) 或顴支 (Zygomatic br.)。\n【負責動作】下拉眉頭內側，在鼻根處產生橫向皺紋（皺眉、生氣表情）。"},
+  {"id": "003", "category": "頭部", "region": "顏面表淺", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/702e0a8ac8f69019c04e.jpg", "answer": "zygomaticus major", "source": "[Head] 2015 Lab3 VB", "zh": "顴大肌", "noteRef": "Head 1 第 20–21 頁", "desc": "【神經支配】顏面神經 (Facial n., CN VII) 顴支 (Zygomatic br.) 與頰支 (Buccal br.)。\n【負責動作】起自顴骨 (Zygomatic bone) 附著於口角，將嘴角向上向外拉（微笑的主要肌肉）。"},
+  {"id": "004", "category": "頭部", "region": "顏面表淺", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/da07fc9a81dbc0666e75.jpg", "answer": "orbicularis oris", "source": "[Head] Lab3 VB", "zh": "口輪匝肌", "noteRef": "Head 1 第 21 頁", "desc": "【神經支配】顏面神經 (Facial n., CN VII) 頰支 (Buccal br.) 與下頷緣支 (Marginal mandibular br.)。\n【負責動作】閉合雙唇、噘嘴（吹口哨、親吻）。"},
+  {"id": "005", "category": "頭部", "region": "顏面表淺", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/b0bf15a24a15aeefc9ce.jpg", "answer": "buccinator", "source": "[Head] 2015 Lab3 VB", "zh": "頰肌", "noteRef": "Head 1 第 22 頁", "desc": "【神經支配】顏面神經 (Facial n., CN VII) 頰支 (Buccal br.)（感覺由 CN V3 頰神經 (Buccal n.) 負責）。\n【負責動作】緊壓臉頰對抗臼齒，防止咀嚼時食物堆積於口腔前庭 (Oral vestibule) 並協助吹氣。"},
+  {"id": "006", "category": "頭部", "region": "顏面表淺", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/2d71ec0f14947766219b.jpg", "answer": "facial a.", "source": "[Head] Lab3 VB", "zh": "顏面動脈", "noteRef": "Head 1 第 28–29 頁", "desc": "【血管來源】外頸動脈 (External carotid a., ECA) 前側分支，繞過下頷骨 (Mandible) 下緣（咬肌 (Masseter) 前緣）上行。\n【供應構造】發出下唇動脈 (Inferior labial a.)、上唇動脈 (Superior labial a.)、外側鼻動脈 (Lateral nasal a.)，終止為內眥動脈 (Angular a.)。"},
+  {"id": "007", "category": "頭部", "region": "顏面表淺", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/174f8eadc792258d8ac4.jpg", "answer": "inferior labial a.", "source": "[Head] 2015 Lab3 VB", "zh": "下唇動脈", "noteRef": "Head 1 第 29 頁", "desc": "【血管來源】顏面動脈 (Facial a.) 於口角附近發出的分支。\n【供應構造】行走於口輪匝肌 (Orbicularis oris) 與黏膜之間，供應下唇。"},
+  {"id": "008", "category": "頭部", "region": "顏面表淺", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/c588bb72271761310bfd.jpg", "answer": "superficial temporal a.", "source": "[Head] 2014 Lab3 VB", "zh": "淺顳動脈", "noteRef": "Head 1 第 29 頁", "desc": "【血管來源】外頸動脈 (External carotid a., ECA) 兩條終末分支之一（另一為上頷動脈 (Maxillary a.)）。\n【供應構造】與耳顳神經 (Auriculotemporal n.) 伴行越過顴弓 (Zygomatic arch) 後方，分為額支與頂支供應頭皮。"},
+  {"id": "009", "category": "頭部", "region": "顏面表淺", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/dbc89986e28f9fe2b49d.jpg", "answer": "temporal br. of facial n.", "source": "[Head] 2015 Lab3 VB", "zh": "顏面神經顳支", "noteRef": "Head 1 第 24 頁", "desc": "【神經來源】顏面神經 (Facial n., CN VII) 出莖乳孔 (Stylomastoid foramen) 後於腮腺 (Parotid gland) 內分出的五個運動終支之一。\n【支配肌肉】支配枕額肌額腹 (Frontal belly of occipitofrontalis)、眼輪匝肌 (Orbicularis oculi) 上部、皺眉肌 (Corrugator supercilii) 等。"},
+  {"id": "010", "category": "頭部", "region": "顏面表淺", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/8dfc20bbef7cf699205f.jpg", "answer": "parotid duct", "source": "[Head] 2013 Lab3 VB", "zh": "腮腺管（Stensen's duct）", "noteRef": "Head 1 第 26 頁", "desc": "【解剖走形】跨越咬肌 (Masseter) 表面，於咬肌前緣轉向內側穿過頰肌 (Buccinator)。\n【開口位置】開口於上頷第二大臼齒 (Upper 2nd molar) 對側的口腔前庭黏膜。"},
+  {"id": "011", "category": "頭部", "region": "顳下窩與咀嚼肌", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/43fe3df4cd134a73c898.jpg", "answer": "masseter", "source": "[Head] 2015 Lab4 VB", "zh": "咬肌", "noteRef": "Head 2 第 29 頁", "desc": "【神經支配】三叉神經下頷支 (Mandibular n., CN V3) 的咬肌神經 (Masseteric n.)。\n【負責動作】起自顴弓 (Zygomatic arch) 止於下頷支 (Ramus of mandible) 外側，強有力地上提下頷骨（閉口、咬合）。"},
+  {"id": "012", "category": "頭部", "region": "顳下窩與咀嚼肌", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/193043c0bff8395fdb63.jpg", "answer": "temporalis", "source": "[Head] 2015 Lab4 VB", "zh": "顳肌", "noteRef": "Head 2 第 29 頁", "desc": "【神經支配】三叉神經下頷支 (Mandibular n., CN V3) 的深顳神經 (Deep temporal nn.)。\n【負責動作】前部垂直纖維上提下頷骨（閉口）；後部水平纖維後縮 (Retraction) 下頷骨。"},
+  {"id": "013", "category": "頭部", "region": "顳下窩與咀嚼肌", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/fafb5d6bf7e894934256.jpg", "answer": "lateral pterygoid", "source": "[Head] 2014 Lab4 VB", "zh": "外翼肌", "noteRef": "Head 2 第 30 頁", "desc": "【神經支配】三叉神經下頷支 (Mandibular n., CN V3) 的外翼肌神經 (Nerve to lateral pterygoid)。\n【負責動作】唯一協助張口（下拉下頷）的咀嚼肌；雙側前突 (Protrusion) 下頷，單側使下巴偏向對側研磨。"},
+  {"id": "014", "category": "頭部", "region": "顳下窩與咀嚼肌", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/7ead4af74bc65697dba8.jpg", "answer": "medial pterygoid", "source": "[Head] 2015 Lab4 VB", "zh": "內翼肌", "noteRef": "Head 2 第 30 頁", "desc": "【神經支配】三叉神經下頷支 (Mandibular n., CN V3) 的內翼肌神經 (Nerve to medial pterygoid)。\n【負責動作】與咬肌 (Masseter) 形成翼咬肌吊帶 (Pterygomasseteric sling)，上提下頷骨（閉口）並協助前突及側向研磨。"},
+  {"id": "015", "category": "頭部", "region": "顳下窩與咀嚼肌", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/9138a9bd8bbf3a89291d.jpg", "answer": "maxillary a.", "source": "[Head] 2015 Lab4 VB", "zh": "上頷動脈", "noteRef": "Head 2 第 31–33 頁", "desc": "【血管來源】外頸動脈 (External carotid a., ECA) 較大的終末分支，以外翼肌 (Lateral pterygoid) 分為三段。\n【主要分支】第1段發中腦膜動脈 (Middle meningeal a.) 與下齒槽動脈 (Inferior alveolar a.)；第2段供咀嚼肌；第3段入翼顎窩 (Pterygopalatine fossa) 供鼻腔與上排牙齒。"},
+  {"id": "016", "category": "頭部", "region": "顳下窩與咀嚼肌", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/3b8d494bcee42a9d0117.jpg", "answer": "sphenomandibular lig.", "source": "[Head] 2015 Lab4 VB", "zh": "蝶下頷韌帶", "noteRef": "Head 2 第 28 頁", "desc": "【起止點】起自蝶骨棘 (Spine of sphenoid)，附著於下頷孔 (Mandibular foramen) 內側的下頷小舌 (Lingula)。\n【臨床關聯】為顳顎關節 (Temporomandibular joint, TMJ) 被動支撐韌帶，下齒槽神經 (Inferior alveolar n.) 與血管從其外側進入下頷孔。"},
+  {"id": "017", "category": "頭部", "region": "顳下窩與咀嚼肌", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/215ae4db820db4050e80.jpg", "answer": "inferior alveolar n.", "source": "[Head] 2015 Lab4 VB", "zh": "下齒槽神經", "noteRef": "Head 2 第 36 頁", "desc": "【神經來源】三叉神經下頷支 (Mandibular n., CN V3) 後幹最大分支。\n【功能與走形】入下頷孔 (Mandibular foramen) 前分出下頷舌骨肌神經 (Nerve to mylohyoid)；本幹入下頷管 (Mandibular canal) 支配下排牙齒，出頦孔 (Mental foramen) 成為頦神經 (Mental n.)。"},
+  {"id": "018", "category": "頭部", "region": "顳下窩與咀嚼肌", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/1de8407696b7bb5cac2d.jpg", "answer": "lingual n.", "source": "[Head] 2015 Lab6 VB", "zh": "舌神經", "noteRef": "Head 2 第 35 頁 / Head 3 第 18 頁", "desc": "【神經來源】三叉神經下頷支 (Mandibular n., CN V3) 後幹，在顳下窩 (Infratemporal fossa) 接收顏面神經 (CN VII) 的鼓索神經 (Chorda tympani)。\n【負責功能】負責舌前 2/3 一般體感覺 (GSA)，並伴隨味覺與副交感纖維至下頷下神經節 (Submandibular ganglion)。"},
+  {"id": "019", "category": "頭部", "region": "顳下窩與咀嚼肌", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/4acbe668318eab0c9191.jpg", "answer": "chorda tympani", "source": "[Head] 2015 Lab6 VB", "zh": "鼓索神經", "noteRef": "Head 2 第 35 頁 / Cranial nerve 第 35 頁", "desc": "【神經來源】顏面神經 (Facial n., CN VII) 分支，穿岩鼓裂 (Petrotympanic fissure) 進入顳下窩 (Infratemporal fossa) 併入舌神經 (Lingual n.)。\n【纖維成分】攜帶舌前 2/3 味覺 (SVA) 及支配下頷下腺 (Submandibular gland)、舌下腺 (Sublingual gland) 的副交感節前纖維 (GVE)。"},
+  {"id": "020", "category": "頭部", "region": "顳下窩與咀嚼肌", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/c3a6767584a4d2a599c5.jpg", "answer": "auriculotemporal n.", "source": "[Head] 2016 Lab3 VB", "zh": "耳顳神經", "noteRef": "Head 2 第 35 頁", "desc": "【神經來源】三叉神經下頷支 (CN V3) 後幹，以兩根包夾中腦膜動脈 (Middle meningeal a.) 後合為一幹。\n【負責功能】負責顳區與外耳感覺，並將來自耳神經節 (Otic ganglion, CN IX) 的副交感節後纖維送至腮腺 (Parotid gland) 分泌唾液。"},
+  {"id": "021", "category": "頭部", "region": "顳下窩與咀嚼肌", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/ca65097d154ccdbc55ed.jpg", "answer": "zygomaticotemporal n.", "source": "[Head] 2016 Lab3 VB", "zh": "顴顳神經", "noteRef": "Head 2 第 20 頁 / Head 3 第 28 頁", "desc": "【神經來源】三叉神經上頷支 (Maxillary n., CN V2) 的顴神經 (Zygomatic n.) 分支。\n【負責功能】負責前顳區皮膚感覺，並轉交淚腺 (Lacrimal gland) 的副交感節後纖維給淚腺神經 (Lacrimal n.)。"},
+  {"id": "022", "category": "頭部", "region": "顳下窩與咀嚼肌", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/182f70a05e481edabac6.jpg", "answer": "pterygopalatine ganglion", "source": "[Head] 2016 Lab6 VB", "zh": "翼顎神經節", "noteRef": "Head 3 第 29 頁 / Cranial nerve 第 36 頁", "desc": "【功能定位】頭頸部最大副交感神經節，位於翼顎窩 (Pterygopalatine fossa) 內、懸掛於上頷神經 (CN V2) 下方。\n【神經聯繫】接收來自顏面神經 (CN VII) 大岩神經 (Greater petrosal n.) 的副交感節前纖維，換元後支配淚腺 (Lacrimal gland)、鼻腔腺與腭腺分泌。"},
+  {"id": "023", "category": "頭部", "region": "鼻腔、口腔與舌", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/e7aa897d6f3ac66d9842.jpg", "answer": "nasal septum", "source": "[Head] 2015 Lab5 VB", "zh": "鼻中膈", "noteRef": "Head 3 第 23 頁", "desc": "【主要組成】前部鼻中膈軟骨 (Septal nasal cartilage)、後上部篩骨垂直板 (Perpendicular plate of ethmoid)、後下部犁骨 (Vomer)。\n【血液供應】前下部利特爾氏區 (Kiesselbach area) 為最常流鼻血部位。"},
+  {"id": "024", "category": "頭部", "region": "鼻腔、口腔與舌", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/c62a13a3d66a94b8f691.jpg", "answer": "uvula", "source": "[Head] 2015 Lab6 VB", "zh": "懸雍垂（小舌）", "noteRef": "Head 3 第 11 頁", "desc": "【神經支配】內含懸雍垂肌 (Musculus uvulae)，由迷走神經 (Vagus n., CN X) 經咽叢 (Pharyngeal plexus) 支配。\n【負責動作】收縮時使懸雍垂 (Uvula) 變短上提，協助吞嚥時封閉鼻咽 (Nasopharynx) 防止食物逆流。"},
+  {"id": "025", "category": "頭部", "region": "鼻腔、口腔與舌", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/df50ab010fb0b11bf9d2.jpg", "answer": "soft palate", "source": "[Head] 2015 Lab6 VB", "zh": "軟腭", "noteRef": "Head 3 第 10–11 頁", "desc": "【神經支配】5對軟腭肌群 (Muscles of soft palate) 中，除腭帆張肌 (Tensor veli palatini) 由三叉神經下頷支 (CN V3) 支配外，其餘4對皆由迷走神經 (Vagus n., CN X) 支配。\n【負責動作】吞嚥時上提關閉鼻咽 (Nasopharynx)；發音時調節氣流。"},
+  {"id": "026", "category": "頭部", "region": "鼻腔、口腔與舌", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/fbb0487d2fa6d52c1e59.jpg", "answer": "palatine tonsil", "source": "[Head] 2015 Lab6 VB", "zh": "腭扁桃體", "noteRef": "Head 3 第 12 頁 / Head 4 第 08 頁", "desc": "【解剖位置】位於口咽部 (Oropharynx) 外側壁的扁桃體窩 (Tonsillar fossa) 內（腭舌弓 (Palatoglossal arch) 與腭咽弓 (Palatopharyngeal arch) 之間）。\n【血管與神經】動脈主要來自顏面動脈 (Facial a.) 扁桃體支；感覺由舌咽神經 (Glossopharyngeal n., CN IX) 負責。"},
+  {"id": "027", "category": "頭部", "region": "鼻腔、口腔與舌", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/84fff74e11e8a8605924.jpg", "answer": "genioglossus", "source": "[Head] 2014 Lab5 VB", "zh": "頦舌肌", "noteRef": "Head 3 第 16 頁", "desc": "【神經支配】舌下神經 (Hypoglossal n., CN XII)。\n【負責動作】雙側收縮將舌頭向前伸出（吐舌）；單側受損時，吐舌會偏向「患側」。"},
+  {"id": "028", "category": "頭部", "region": "鼻腔、口腔與舌", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/b08c7d1d61c8c9048fb9.jpg", "answer": "hyoglossus", "source": "[Head] Lab5 VB", "zh": "舌骨舌肌", "noteRef": "Head 3 第 16 頁", "desc": "【神經支配】舌下神經 (Hypoglossal n., CN XII)。\n【解剖關係】壓低並後縮舌頭（舌動脈 (Lingual a.) 走在其深面；舌神經 (Lingual n.)、下頷下腺管 (Submandibular duct) 與舌下神經 (Hypoglossal n.) 走在其淺面）。"},
+  {"id": "029", "category": "頭部", "region": "鼻腔、口腔與舌", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/938d46724d9e81981314.jpg", "answer": "mylohyoid", "source": "[Head] 2015 Lab2 VB", "zh": "下頷舌骨肌", "noteRef": "Head 3 第 09 頁 / Neck 2 第 08 頁", "desc": "【神經支配】三叉神經下頷支 (Mandibular n., CN V3) 的下頷舌骨肌神經 (Nerve to mylohyoid)。\n【負責動作】構成口腔底部的橫膈 (Oral diaphragm)，吞嚥時上提舌骨 (Hyoid bone) 與口底。"},
+  {"id": "030", "category": "頭部", "region": "鼻腔、口腔與舌", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/b69ed20f76d264eadfba.jpg", "answer": "geniohyoid", "source": "[Head] 2015 Lab5 VB", "zh": "頦舌骨肌", "noteRef": "Head 3 第 09 頁 / Neck 2 第 08 頁", "desc": "【神經支配】第一頸神經前支 (Anterior ramus of C1) 經由舌下神經 (Hypoglossal n., CN XII) 伴行支配。\n【負責動作】向前上方拉動舌骨 (Hyoid bone) 以擴張咽部（協助吞嚥），或協助張口。"},
+  {"id": "031", "category": "頭部", "region": "鼻腔、口腔與舌", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/e91dc9c86675c45a8239.jpg", "answer": "sublingual gland", "source": "[Head] Lab5 VB", "zh": "舌下腺", "noteRef": "Head 3 第 18 頁", "desc": "【神經支配】顏面神經 (CN VII) 經鼓索神經 (Chorda tympani) → 下頷下神經節 (Submandibular ganglion) 換元後支配分泌。\n【解剖位置】位於口底黏膜下方（下頷舌骨肌 (Mylohyoid) 上方），以多條小管開口於舌下襞 (Sublingual fold)。"},
+  {"id": "032", "category": "頭部", "region": "鼻腔、口腔與舌", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/e4a6c42cb62b8f13377c.jpg", "answer": "submandibular duct", "source": "[Head] 2015 Lab5 VB", "zh": "下頷下腺管（Wharton's duct）", "noteRef": "Head 3 第 18 頁", "desc": "【解剖走形】向前內側走形於舌下腺 (Sublingual gland) 內側，舌神經 (Lingual n.) 由其外側繞過下方至內側（雙重交叉）。\n【開口位置】開口於舌繫帶 (Lingual frenulum) 兩側的舌下阜 (Sublingual caruncle)。"},
+  {"id": "033", "category": "頭部", "region": "鼻腔、口腔與舌", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/c4239674d9b0cbcbf02f.jpg", "answer": "lingual a.", "source": "[Head] 2015 Lab2 VB", "zh": "舌動脈", "noteRef": "Head 3 第 17 頁 / Neck 2 第 21 頁", "desc": "【血管來源】外頸動脈 (External carotid a., ECA) 前側分支。\n【走形與供應】從舌骨舌肌 (Hyoglossus) 深面進入舌部（發出舌背動脈 (Dorsal lingual a.)、舌深動脈 (Deep lingual a.) 及舌下動脈 (Sublingual a.)），供應舌頭與口底。"},
+  {"id": "034", "category": "頭部", "region": "耳", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/d0ad7d30fcb3bc0eafa4.jpg", "answer": "tympanic membrane", "source": "[Head] 2015 Lab6 VB", "zh": "鼓膜（耳膜）", "noteRef": "Head 4 第 15–16 頁", "desc": "【神經支配】外側面由耳顳神經 (Auriculotemporal n., CN V3) 與迷走神經耳支 (Auricular br. of CN X) 支配；內側面由鼓室神經叢 (Tympanic plexus, CN IX) 支配。\n【功能】分隔外耳道 (External acoustic meatus) 與中耳鼓室 (Tympanic cavity)，將聲波振動傳遞至鎚骨柄 (Handle of malleus)。"},
+  {"id": "035", "category": "頭部", "region": "耳", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/f7d100867f431fd3a104.jpg", "answer": "tensor tympani", "source": "[Head] 2015 Lab6 VB", "zh": "鼓膜張肌", "noteRef": "Head 4 第 18 頁", "desc": "【神經支配】三叉神經下頷支 (CN V3) 經內翼肌神經 (Nerve to medial pterygoid) 分支支配（第一咽弓衍生物）。\n【負責動作】起自耳咽管 (Pharyngotympanic tube) 軟骨部附著於鎚骨柄 (Handle of malleus)，拉緊鼓膜降低聽小骨 (Auditory ossicles) 振幅以保護內耳。"},
+  {"id": "036", "category": "頭部", "region": "耳", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/b9176ec8e6a1a79919d2.jpg", "answer": "cochlea", "source": "[Head] 2015 Lab6 VB", "zh": "耳蝸", "noteRef": "Head 4 第 21–22 頁", "desc": "【神經支配】前庭耳蝸神經 (Vestibulocochlear n., CN VIII) 的耳蝸支 (Cochlear division)。\n【負責功能】內含螺旋器 (Spiral organ / Organ of Corti)，負責將機械振動轉換為聽覺神經訊號。"},
+  {"id": "037", "category": "頭部", "region": "眼眶", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/7d1edcb6759f9c410017.jpg", "answer": "lacrimal gland", "source": "[Head] 2015 Lab6 VB", "zh": "淚腺", "noteRef": "Head 2 第 10 頁", "desc": "【神經支配】顏面神經 (CN VII) 大岩神經 (Greater petrosal n.) → 翼顎神經節 (Pterygopalatine ganglion) 換元 → 顴神經 (Zygomatic n., CN V2) → 淚腺神經 (Lacrimal n., CN V1) 支配分泌。\n【位置】位於眼眶前外上方的淚腺窩 (Lacrimal fossa) 內，被提上眼瞼肌腱膜分為眶部與瞼部。"},
+  {"id": "038", "category": "頭部", "region": "眼眶", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/59feafb8866461b54f5b.jpg", "answer": "lacrimal sac", "source": "[Head] 2015 Lab6 VB", "zh": "淚囊", "noteRef": "Head 2 第 11 頁", "desc": "【解剖結構】鼻淚管 (Nasolacrimal duct) 上端擴大的部分，位於內眥處的淚囊窩 (Fossa for lacrimal sac) 內。\n【引流路徑】收集上下淚小管 (Lacrimal canaliculi) 的淚液，向下經鼻淚管排入鼻腔的下鼻道 (Inferior nasal meatus)。"},
+  {"id": "039", "category": "頭部", "region": "眼眶", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/22d3b9c51a532573f689.jpg", "answer": "levator palpebrae superioris", "source": "[Head] 2013 Lab6 VB", "zh": "提上眼瞼肌", "noteRef": "Head 2 第 13 頁", "desc": "【神經支配】動眼神經 (Oculomotor n., CN III) 上支 (Superior br.)（其深面的上瞼板肌 (Superior tarsal m.) 由交感神經支配）。\n【負責動作】上提上眼瞼（張開眼睛）；受損會導致眼瞼下垂 (Ptosis)。"},
+  {"id": "040", "category": "頭部", "region": "眼眶", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/100f1771d52673ca9b9b.jpg", "answer": "superior oblique", "source": "[Head] 2013 Lab6 VB", "zh": "上斜肌", "noteRef": "Head 2 第 14–16 頁", "desc": "【神經支配】滑車神經 (Trochlear n., CN IV)。\n【負責動作】肌腱穿過滑車 (Trochlea) 向後外側附著於眼球，使眼球下轉 (Depression)、外展 (Abduction) 及內旋 (Intorsion)。"},
+  {"id": "041", "category": "頭部", "region": "眼眶", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/f80e206bdc84b404e894.jpg", "answer": "trochlear n.", "source": "[Head] 2013 Lab4 VB", "zh": "滑車神經 (CN IV)", "noteRef": "Head 2 第 19 頁 / Cranial nerve 第 18 頁", "desc": "【支配肌肉】僅支配眼外肌中的上斜肌 (Superior oblique)。\n【解剖特色】唯一從腦幹「背側」發出、最細長且在顱內行經距離最長的腦神經，經眶上裂 (Superior orbital fissure)（總腱環 (Common tendinous ring) 外側）入眼眶。"},
+  {"id": "042", "category": "頭部", "region": "眼眶", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/820d2c160b1d8fe43c25.jpg", "answer": "medial rectus", "source": "[Head] 2015 Lab6 VB", "zh": "內直肌", "noteRef": "Head 2 第 14–16 頁", "desc": "【神經支配】動眼神經 (Oculomotor n., CN III) 下支 (Inferior br.)。\n【負責動作】起自總腱環 (Common tendinous ring)，純粹使眼球內收 (Adduction，看向鼻側)。"},
+  {"id": "043", "category": "頭部", "region": "眼眶", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/16b7397dfe821472c502.jpg", "answer": "lateral rectus", "source": "[Head] 2015 Lab6 VB", "zh": "外直肌", "noteRef": "Head 2 第 14–16 頁", "desc": "【神經支配】外展神經 (Abducent n., CN VI)。\n【負責動作】起自總腱環 (Common tendinous ring)，純粹使眼球外展 (Abduction，看向顳側)；受損會導致內斜視（無法向外看）。"},
+  {"id": "044", "category": "頭部", "region": "眼眶", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/b8f92d2d1db18ca20727.jpg", "answer": "inferior rectus", "source": "[Head] 2015 Lab6 VB", "zh": "下直肌", "noteRef": "Head 2 第 14–16 頁", "desc": "【神經支配】動眼神經 (Oculomotor n., CN III) 下支 (Inferior br.)。\n【負責動作】使眼球下轉 (Depression，尤其在眼球外展位時測試)、內收 (Adduction) 及外旋 (Extorsion)。"},
+  {"id": "045", "category": "頭部", "region": "眼眶", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/3ad58814ac088ac4cc5e.jpg", "answer": "inferior oblique", "source": "[Head] 2015 Lab6 VB", "zh": "下斜肌", "noteRef": "Head 2 第 14–16 頁", "desc": "【神經支配】動眼神經 (Oculomotor n., CN III) 下支 (Inferior br.)（唯一不起自總腱環，而是起自眼眶前內側底壁的眼外肌）。\n【負責動作】使眼球上轉 (Elevation，尤其在眼球內收位時測試)、外展 (Abduction) 及外旋 (Extorsion)。"},
+  {"id": "046", "category": "頭部", "region": "眼眶", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/888a02a5eb4dfcf9f732.jpg", "answer": "inferior br. of oculomotor n.", "source": "[Head] 2015 Lab6 VB", "zh": "動眼神經下支", "noteRef": "Head 2 第 18 頁", "desc": "【支配構造】支配內直肌 (Medial rectus)、下直肌 (Inferior rectus)、下斜肌 (Inferior oblique)，並透過支配下斜肌的分支發出副交感節前纖維至睫狀神經節 (Ciliary ganglion)。"},
+  {"id": "047", "category": "頭部", "region": "眼眶", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/ecdc86d7403ef4f90e68.jpg", "answer": "optic n.", "source": "[Head] Lab6 VB", "zh": "視神經 (CN II)", "noteRef": "Head 2 第 17 頁 / Cranial nerve 第 09 頁", "desc": "【解剖走形】由視網膜神經節細胞軸突組成，與眼動脈 (Ophthalmic a.) 共同穿過視神經管 (Optic canal)。\n【特性】外包三層腦膜與蜘蛛膜下腔 (Subarachnoid space)，屬於中樞神經系統 (CNS) 的延伸。"},
+  {"id": "048", "category": "頭部", "region": "眼眶", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/66529e40eb26b5ab2d61.jpg", "answer": "ophthalmic a.", "source": "[Head] 2015 Lab6 VB", "zh": "眼動脈", "noteRef": "Head 2 第 21 頁", "desc": "【血管來源】內頸動脈 (Internal carotid a., ICA) 出海綿竇 (Cavernous sinus) 後的第一個主要分支，經視神經管 (Optic canal) 進入眼眶。\n【重要分支】發出視網膜中央動脈 (Central retinal a.)、淚腺動脈 (Lacrimal a.)、眶上動脈 (Supraorbital a.) 與滑車上動脈 (Supratrochlear a.)。"},
+  {"id": "049", "category": "頭部", "region": "硬腦膜與靜脈竇", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/668b2600f8dd54465640.jpg", "answer": "falx cerebri", "source": "[Head] 2015 Lab3 VB", "zh": "大腦鐮", "noteRef": "Head 1 第 38 頁", "desc": "【解剖位置】硬腦膜腦膜層 (Meningeal layer of dura mater) 向下摺疊伸入大腦縱裂 (Longitudinal cerebral fissure)，分隔左右大腦半球。\n【附著與靜脈竇】前方附著於篩骨雞冠 (Crista galli)，上方含上矢狀竇 (Superior sagittal sinus)，下緣含下矢狀竇 (Inferior sagittal sinus)。"},
+  {"id": "050", "category": "頭部", "region": "硬腦膜與靜脈竇", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/7b705b64b00f40fb71fe.jpg", "answer": "falx cerebelli", "source": "[Head] 2015 Lab3 VB", "zh": "小腦鐮", "noteRef": "Head 1 第 39 頁", "desc": "【解剖位置】位於小腦天幕 (Tentorium cerebelli) 下方的垂直硬腦膜皺襞，部分分隔左右小腦半球，後方附著於枕內嵴 (Internal occipital crest) 並含枕竇 (Occipital sinus)。"},
+  {"id": "051", "category": "頭部", "region": "硬腦膜與靜脈竇", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/43e22c5a8dc67f1c715b.jpg", "answer": "tentorium cerebelli", "source": "[Head] 2015 Lab3 VB", "zh": "小腦天幕", "noteRef": "Head 1 第 38–39 頁", "desc": "【解剖功能】水平帳篷狀硬腦膜皺襞，分隔大腦枕葉與下方的小腦 (Cerebellum)，中央有天幕切跡 (Tentorial notch) 供中腦通過。\n【靜脈竇】後外側緣附著於枕骨與顳骨岩部，分別包含橫竇 (Transverse sinus) 與上岩竇 (Superior petrosal sinus)。"},
+  {"id": "052", "category": "頭部", "region": "硬腦膜與靜脈竇", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/3e0f138a3a0ad8c4fde2.jpg", "answer": "superior sagittal sinus", "source": "[Head] 2015 Lab3 VB", "zh": "上矢狀竇", "noteRef": "Head 1 第 40 頁", "desc": "【引流路徑】位於大腦鐮 (Falx cerebri) 上緣，接收大腦上靜脈 (Superior cerebral vv.) 與蛛網膜顆粒 (Arachnoid granulations) 回收的腦脊髓液，向後匯入竇匯 (Confluence of sinuses，多數偏向右橫竇)。"},
+  {"id": "053", "category": "頭部", "region": "硬腦膜與靜脈竇", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/650c4eaf5cd18e1024db.jpg", "answer": "inferior sagittal sinus", "source": "[Head] 2015 Lab3 VB", "zh": "下矢狀竇", "noteRef": "Head 1 第 40 頁", "desc": "【引流路徑】走形於大腦鐮 (Falx cerebri) 游離下緣，向後與大腦大靜脈 (Great cerebral vein of Galen) 匯合形成直竇 (Straight sinus)。"},
+  {"id": "054", "category": "頭部", "region": "硬腦膜與靜脈竇", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/307826ed001443ba646f.jpg", "answer": "straight sinus", "source": "[Head] Lab4 VB", "zh": "直竇", "noteRef": "Head 1 第 40 頁", "desc": "【引流路徑】位於大腦鐮 (Falx cerebri) 與小腦天幕 (Tentorium cerebelli) 交界處，由下矢狀竇 (Inferior sagittal sinus) 與大腦大靜脈 (Great cerebral v.) 匯合而成，向後流入竇匯（多數偏向左橫竇）。"},
+  {"id": "055", "category": "頭部", "region": "硬腦膜與靜脈竇", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/d23bd144d29896b680d1.jpg", "answer": "transverse sinus", "source": "[Head] 2015 Lab3 VB", "zh": "橫竇", "noteRef": "Head 1 第 41 頁", "desc": "【引流路徑】起自竇匯 (Confluence of sinuses)，沿小腦天幕 (Tentorium cerebelli) 後外側附著緣向前外側走形，至顳骨岩部轉向下成為乙狀竇 (Sigmoid sinus)。"},
+  {"id": "056", "category": "頭部", "region": "硬腦膜與靜脈竇", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/807e22935a25bc20cedb.jpg", "answer": "sigmoid sinus", "source": "[Head] 2013 Lab3 VB", "zh": "乙狀竇", "noteRef": "Head 1 第 41 頁", "desc": "【引流路徑】承接橫竇 (Transverse sinus) 並接收下岩竇 (Inferior petrosal sinus) 血液，呈 S 型彎曲向下穿過頸靜脈孔 (Jugular foramen)，延續為內頸靜脈 (Internal jugular v., IJV)。"},
+  {"id": "057", "category": "頭部", "region": "腦神經", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/878d938aade5400645c2.jpg", "answer": "olfactory bulb", "source": "[Head] 2015 Lab3 VB", "zh": "嗅球", "noteRef": "Head 1 第 48 頁 / Cranial nerve 第 06 頁", "desc": "【解剖位置】位於前顱窩篩骨篩板 (Cribriform plate of ethmoid) 上方，接收穿過篩孔的嗅神經絲 (Olfactory nn., CN I) 並進行第一次突觸傳遞。"},
+  {"id": "058", "category": "頭部", "region": "腦神經", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/b1704be5dc64c988fbe9.jpg", "answer": "olfactory tract", "source": "[Head] 2015 Lab4 VB", "zh": "嗅束", "noteRef": "Head 1 第 48 頁 / Cranial nerve 第 06 頁", "desc": "【解剖走形】從嗅球 (Olfactory bulb) 向後延伸至前穿質 (Anterior perforated substance)，分為內側與外側嗅紋，將嗅覺訊號傳入大腦初級嗅覺皮質（梨狀皮質 Piriform cortex）。"},
+  {"id": "059", "category": "頭部", "region": "腦神經", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/612760234bfafe8bd02c.jpg", "answer": "optic chiasm", "source": "[Head] 2015 Lab4 VB", "zh": "視交叉", "noteRef": "Head 1 第 48 頁 / Cranial nerve 第 09 頁", "desc": "【解剖關聯】位於腦下垂體 (Pituitary gland) 上方；來自兩側視網膜「鼻側半」的纖維在此交叉至對側視束 (Optic tract)，腦下垂體腫瘤壓迫此處會造成雙顳側偏盲 (Bitemporal hemianopsia)。"},
+  {"id": "060", "category": "頭部", "region": "腦神經", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/36d0c37942bb6aa0e689.jpg", "answer": "pituitary gland", "source": "[Head] 2014 Lab3 VB", "zh": "腦下垂體", "noteRef": "Head 1 第 43 頁", "desc": "【解剖位置】位於蝶骨蝶鞍 (Sella turcica) 的垂體窩 (Hypophyseal fossa) 內，上方有鞍膈 (Diaphragma sellae) 覆蓋，兩側緊鄰海綿竇 (Cavernous sinus)。"},
+  {"id": "061", "category": "頭部", "region": "腦神經", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/33b8f0ca86ebe63d8aad.jpg", "answer": "oculomotor n.", "source": "[Head] 2015 Lab4 VB", "zh": "動眼神經 (CN III)", "noteRef": "Head 1 第 49 頁 / Cranial nerve 第 14 頁", "desc": "【支配構造】起自中腦腳間窩 (Interpeduncular fossa)，穿海綿竇 (Cavernous sinus) 外側壁經眶上裂 (Superior orbital fissure) 入眼眶，支配除上斜肌與外直肌外的所有眼外肌、提上眼瞼肌 (Levator palpebrae superioris)，以及瞳孔括約肌 (Sphincter pupillae) 與睫狀肌 (Ciliary m.)（副交感）。"},
+  {"id": "062", "category": "頭部", "region": "腦神經", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/8779fb2edd7620668d62.jpg", "answer": "trochlear n.", "source": "[Head] 2015 Lab4 VB", "zh": "滑車神經 (CN IV)", "noteRef": "Head 1 第 49 頁 / Cranial nerve 第 18 頁", "desc": "【支配構造】起自中腦背側（下丘 Inferior colliculus 下方），繞過大腦腳 (Cerebral peduncle) 向前穿海綿竇外側壁、經眶上裂 (Superior orbital fissure) 支配上斜肌 (Superior oblique)。"},
+  {"id": "063", "category": "頭部", "region": "腦神經", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/956a60f989416bce1f70.jpg", "answer": "trigeminal ganglion", "source": "[Head] 2015 Lab3 VB", "zh": "三叉神經節（半月神經節）", "noteRef": "Head 1 第 50 頁 / Cranial nerve 第 21 頁", "desc": "【功能定位】位於顳骨岩部尖端的三叉神經壓跡（三叉神經腔 Meckel's cave 內），存放眼神經 (CN V1)、上頷神經 (CN V2)、下頷神經 (CN V3) 的一般體感覺 (GSA) 偽單極神經元細胞本體。"},
+  {"id": "064", "category": "頭部", "region": "腦神經", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/acb3b0708d451d2f027f.jpg", "answer": "abducent n.", "source": "[Head] 2015 Lab4 VB", "zh": "外展神經 (CN VI)", "noteRef": "Head 1 第 50 頁 / Cranial nerve 第 29 頁", "desc": "【支配構造】起自橋腦延髓溝 (Pontomedullary junction) 內側，穿入海綿竇 (Cavernous sinus) 內部（緊貼內頸動脈 ICA 外側），經眶上裂總腱環 (Common tendinous ring) 支配外直肌 (Lateral rectus)。"},
+  {"id": "065", "category": "頭部", "region": "腦神經", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/97fe950a416edbc8900d.jpg", "answer": "facial n.", "source": "[Head] 2015 Lab3 VB", "zh": "顏面神經 (CN VII)", "noteRef": "Head 1 第 51 頁 / Cranial nerve 第 33 頁", "desc": "【走形與功能】與前庭耳蝸神經 (CN VIII) 同入內耳道 (Internal acoustic meatus)，經顏面神經管出莖乳孔 (Stylomastoid foramen)；支配表情肌 (Muscles of facial expression)、舌前 2/3 味覺，以及淚腺 (Lacrimal gland)、下頷下腺 (Submandibular gland) 與舌下腺 (Sublingual gland) 分泌。"},
+  {"id": "066", "category": "頭部", "region": "腦神經", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/486943a445b4a5a1eadc.jpg", "answer": "vestibulocochlear n.", "source": "[Head] 2015 Lab3 VB", "zh": "前庭耳蝸神經 (CN VIII)", "noteRef": "Head 1 第 51 頁 / Cranial nerve 第 41 頁", "desc": "【走形與功能】起自橋腦小腦角 (Cerebellopontine angle)，進入內耳道 (Internal acoustic meatus)，分為前庭神經 (Vestibular n.，平衡覺) 與耳蝸神經 (Cochlear n.，聽覺)，不穿出顱底。"},
+  {"id": "067", "category": "頭部", "region": "腦神經", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/ff6b41d6cc06d2123e74.jpg", "answer": "glossopharyngeal n.", "source": "[Head] 2015 Lab3 VB", "zh": "舌咽神經 (CN IX)", "noteRef": "Head 1 第 52 頁 / Cranial nerve 第 47 頁", "desc": "【走形與功能】穿過頸靜脈孔 (Jugular foramen)，支配莖突咽肌 (Stylopharyngeus)、腮腺 (Parotid gland) 副交感分泌（經耳神經節 Otic ganglion）、舌後 1/3 味覺與一般感覺，以及頸動脈竇 (Carotid sinus) 與頸動脈體 (Carotid body) 感覺。"},
+  {"id": "068", "category": "頭部", "region": "腦神經", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/997960aa2c01e3085c0a.jpg", "answer": "vagus n.", "source": "[Head] 2015 Lab3 VB", "zh": "迷走神經 (CN X)", "noteRef": "Head 1 第 52 頁 / Cranial nerve 第 52 頁", "desc": "【走形與功能】穿過頸靜脈孔 (Jugular foramen) 進入頸動脈鞘 (Carotid sheath)，支配軟腭肌群 (Muscles of soft palate，除腭帆張肌 Tensor veli palatini 外)、咽縮肌 (Pharyngeal constrictors)、喉部內在肌 (Intrinsic muscles of larynx)、會厭 (Epiglottis) 味覺，並提供胸腹腔臟器副交感支配。"},
+  {"id": "069", "category": "頭部", "region": "腦神經", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/31de7d82b06c77929e80.jpg", "answer": "accessory n.", "source": "[Head] 2015 Lab3 VB", "zh": "副神經 (CN XI)", "noteRef": "Head 1 第 53 頁 / Cranial nerve 第 57 頁", "desc": "【走形與功能】脊髓根 (Spinal root) 經枕骨大孔 (Foramen magnum) 入顱，再與顱根 (Cranial root) 一同穿出頸靜脈孔 (Jugular foramen)，支配胸鎖乳突肌 (Sternocleidomastoid, SCM) 與斜方肌 (Trapezius)。"},
+  {"id": "070", "category": "頭部", "region": "腦神經", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/4a9b2eff009cbad58c49.jpg", "answer": "hypoglossal n.", "source": "[Head] Lab4 VB", "zh": "舌下神經 (CN XII)", "noteRef": "Head 1 第 53 頁 / Cranial nerve 第 60 頁", "desc": "【走形與功能】起自延髓錐體 (Pyramid) 與橄欖體 (Olive) 之間，穿過舌下神經管 (Hypoglossal canal)，支配所有舌內在肌與舌外在肌（腭舌肌 Palatoglossus 除外，由迷走神經 CN X 支配）。"},
+  {"id": "071", "category": "頭部", "region": "腦神經", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/625d11c665d0af24dcb9.jpg", "answer": "hypoglossal n.", "source": "[Head] 2015 Lab3 VB", "zh": "舌下神經 (CN XII)", "noteRef": "Head 1 第 53 頁 / Cranial nerve 第 60 頁", "desc": "【臨床測試】單側受損時，伸舌（吐舌）會偏向「患側」（因對側健康的頦舌肌 (Genioglossus) 將舌頭推向患側）。"},
+  {"id": "072", "category": "頭部", "region": "腦血管", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/b8e862399ad2914fa4e2.jpg", "answer": "anterior cerebral a.", "source": "[Head] Lab4 VB", "zh": "大腦前動脈 (ACA)", "noteRef": "Head 1 第 54–55 頁", "desc": "【血管來源】內頸動脈 (Internal carotid a., ICA) 終末分支之一，進入大腦縱裂沿胼胝體 (Corpus callosum) 走形。\n【供應區域】供應大腦半球內側面（額葉與頂葉內側，掌管下肢運動與感覺皮質）。"},
+  {"id": "073", "category": "頭部", "region": "腦血管", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/fba6e5d6192497e4efa0.jpg", "answer": "anterior communicating a.", "source": "[Head] 2015 Lab4 VB", "zh": "前交通動脈", "noteRef": "Head 1 第 55 頁", "desc": "【解剖功能】連接左右兩側大腦前動脈 (Anterior cerebral a., ACA)，構成威利氏環 (Circle of Willis) 最前方橋樑，亦是漿果狀動脈瘤 (Berry aneurysm) 最常見的好發部位。"},
+  {"id": "074", "category": "頭部", "region": "腦血管", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/235251cb37b9752da84b.jpg", "answer": "middle cerebral a.", "source": "[Head] Lab4 VB", "zh": "大腦中動脈 (MCA)", "noteRef": "Head 1 第 55 頁", "desc": "【血管來源】內頸動脈 (Internal carotid a., ICA) 較大的直接延續分支，進入大腦外側溝 (Lateral sulcus)。\n【供應區域】供應大腦半球大部分外側面（掌管臉部、上肢運動感覺皮質及語言區）。"},
+  {"id": "075", "category": "頭部", "region": "腦血管", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/ef449f72470116b69ec2.jpg", "answer": "posterior communicating a.", "source": "[Head] 2015 Lab4 VB", "zh": "後交通動脈", "noteRef": "Head 1 第 55 頁", "desc": "【解剖功能】連接內頸動脈 (Internal carotid a., ICA) 與大腦後動脈 (Posterior cerebral a., PCA)，構成威利氏環 (Circle of Willis) 外側壁；此處動脈瘤常壓迫鄰近的動眼神經 (Oculomotor n., CN III)。"},
+  {"id": "076", "category": "頭部", "region": "腦血管", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/d954c26e862e05af888b.jpg", "answer": "posterior cerebral a.", "source": "[Head] 2014 Lab4 VB", "zh": "大腦後動脈 (PCA)", "noteRef": "Head 1 第 55 頁", "desc": "【血管來源】基底動脈 (Basilar a.) 的終末分支。\n【供應區域】供應枕葉 (Occipital lobe，視覺皮質) 及顳葉 (Temporal lobe) 底面。"},
+  {"id": "077", "category": "頭部", "region": "腦血管", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/725d3537106d062fc371.jpg", "answer": "basilar a.", "source": "[Head] 2015 Lab4 VB", "zh": "基底動脈", "noteRef": "Head 1 第 54 頁", "desc": "【血管來源】由左右椎動脈 (Vertebral a.) 於橋腦 (Pons) 下緣匯合而成，沿橋腦腹側基底溝上行，發出小腦前下動脈 (AICA)、橋腦支 (Pontine brs.)、小腦上動脈 (SCA) 後分為左右大腦後動脈 (PCA)。"},
+  {"id": "078", "category": "頭部", "region": "腦血管", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/d957702f58900afd1e91.jpg", "answer": "vertebral a.", "source": "[Head] 2015 Lab4 VB", "zh": "椎動脈", "noteRef": "Head 1 第 54 頁 / Neck 2 第 29 頁", "desc": "【血管來源】鎖骨下動脈 (Subclavian a.) 第一段分支，穿過 C6–C1 橫突孔 (Transverse foramen) 並經枕骨大孔 (Foramen magnum) 入顱，發出脊髓前/後動脈與小腦後下動脈 (PICA)。"},
+  {"id": "079", "category": "頭部", "region": "腦", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/0a738561ddc57dcfa4f7.jpg", "answer": "corpus callosum", "source": "[Head] 2015 Lab4 VB", "zh": "胼胝體", "noteRef": "Head 1 腦部構造補充", "desc": "【解剖功能】腦部最大的連合纖維束 (Commissural fibers)，由前至後分為嘴部 (Rostrum)、膝部 (Genu)、體部 (Body) 與壓部 (Splenium)，負責連接左右大腦半球的資訊傳遞。"},
+  {"id": "080", "category": "頭部", "region": "腦", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/62206f992d17c9a44cac.jpg", "answer": "thalamus", "source": "[Head] 2015 Lab4 VB", "zh": "視丘（丘腦）", "noteRef": "Head 1 腦部構造補充", "desc": "【解剖功能】位於間腦 (Diencephalon) 背側、第三腦室 (Third ventricle) 兩側壁，為所有感覺神經衝動（嗅覺除外）傳入大腦皮質前最重要的感覺中繼站。"},
+  {"id": "081", "category": "頭部", "region": "腦", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/87b360be759bf749da15.jpg", "answer": "cerebral aqueduct", "source": "[Head] 2015 Lab4 VB", "zh": "大腦導水管（Sylvius 導水管）", "noteRef": "Head 1 腦部構造補充", "desc": "【解剖功能】貫穿中腦 (Midbrain) 的狹窄管道，負責將第三腦室 (Third ventricle) 的腦脊髓液 (CSF) 向下引流至第四腦室 (Fourth ventricle)。"},
+  {"id": "082", "category": "頭部", "region": "腦", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/e054efd9e30489c4c8ac.jpg", "answer": "pons", "source": "[Head] 2015 Lab4 VB", "zh": "橋腦", "noteRef": "Head 1 腦部構造補充", "desc": "【解剖功能】位於中腦 (Midbrain) 與延髓 (Medulla oblongata) 之間、小腦 (Cerebellum) 前方，包含呼吸調節中樞以及連接大腦與小腦的橋腦核團，腹側有 CN V、VI、VII、VIII 附著。"},
+  {"id": "083", "category": "頭部", "region": "腦", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/618f825b8adf40b41403.jpg", "answer": "medulla oblongata", "source": "[Head] Lab4 VB", "zh": "延髓", "noteRef": "Head 1 腦部構造補充", "desc": "【解剖功能】腦幹 (Brainstem) 最下段，向上接橋腦 (Pons)、向下經枕骨大孔 (Foramen magnum) 延續為脊髓，內含心血管中樞、呼吸節律中樞，及 CN IX、X、XI、XII 神經核。"},
+  {"id": "084", "category": "頭部", "region": "腦", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/f7bbbeb20aa0cc238307.jpg", "answer": "cerebellum", "source": "[Head] 2015 Lab4 VB", "zh": "小腦", "noteRef": "Head 1 腦部構造補充", "desc": "【解剖功能】位於後顱窩 (Posterior cranial fossa)、小腦天幕 (Tentorium cerebelli) 下方，透過上、中、下小腦腳 (Cerebellar peduncles) 與腦幹相連，負責協調隨意肌運動、維持姿勢平衡與肌張力。"},
+  {"id": "085", "category": "頸部", "region": "頸部表淺與後頸", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/79f2b6dd7fc465ea68e6.jpg", "answer": "platysma", "source": "[Neck] 2015 Lab2 VB", "zh": "頸闊肌", "noteRef": "Neck 1 第 08 頁", "desc": "【神經支配】顏面神經 (Facial n., CN VII) 頸支 (Cervical br. of CN VII)。\n【負責動作】位於頸部淺筋膜 (Superficial cervical fascia) 內，收縮時下拉下唇與嘴角並使頸部皮膚產生皺摺。"},
+  {"id": "086", "category": "頸部", "region": "頸部表淺與後頸", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/ca8996857434fa92304e.jpg", "answer": "external jugular v.", "source": "[Neck] 2014 Lab2 VB", "zh": "外頸靜脈", "noteRef": "Neck 1 第 09 頁", "desc": "【血管形成】由下頷後靜脈 (Retromandibular v.) 後支與耳後靜脈 (Posterior auricular v.) 匯合而成，垂直向下跨越胸鎖乳突肌 (Sternocleidomastoid, SCM) 表面，最終穿過深筋膜注入鎖骨下靜脈 (Subclavian v.)。"},
+  {"id": "087", "category": "頸部", "region": "頸部表淺與後頸", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/2c4d140d91725760d1cb.jpg", "answer": "great auricular n.", "source": "[Neck] 2015 Lab2 VB", "zh": "耳大神經", "noteRef": "Neck 1 第 10 頁 / Neck 2 第 11 頁", "desc": "【神經來源】頸神經叢 (Cervical plexus) 皮支 (C2, C3)，自胸鎖乳突肌 (SCM) 後緣中點（神經點 Erb's point）穿出，與外頸靜脈 (External jugular v., EJV) 伴行向上。\n【負責功能】支配耳廓下部、下頷角及腮腺 (Parotid gland) 表面皮膚感覺。"},
+  {"id": "088", "category": "頸部", "region": "頸部表淺與後頸", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/95e906574b16ff6eba2e.jpg", "answer": "supraclavicular n.", "source": "[Neck] 2015 Lab2 VB", "zh": "鎖骨上神經", "noteRef": "Neck 1 第 10 頁 / Neck 2 第 11 頁", "desc": "【神經來源】頸神經叢 (Cervical plexus) 皮支 (C3, C4)，自胸鎖乳突肌 (SCM) 後緣穿出後分為內、中、外側支跨越鎖骨 (Clavicle) 表面。\n【負責功能】支配頸部下外側、肩部及胸壁上部皮膚感覺。"},
+  {"id": "089", "category": "頸部", "region": "頸部表淺與後頸", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/3947b4b6616a96deb652.jpg", "answer": "sternocleidomastoid", "source": "[Neck] Lab2 VB", "zh": "胸鎖乳突肌 (SCM)", "noteRef": "Neck 1 第 29–31 頁", "desc": "【神經支配】運動由脊副神經 (Spinal accessory n., CN XI) 支配；本體感覺由 C2, C3 支配。\n【負責動作】單側收縮使頭向同側側屈、臉轉向對側上方；雙側收縮使頸部屈曲（低頭）。"},
+  {"id": "090", "category": "頸部", "region": "頸部表淺與後頸", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/0d4720e4f5b02b36aa64.jpg", "answer": "nuchal lig.", "source": "[Neck] 2015 Lab1 VB", "zh": "項韌帶", "noteRef": "Neck 1 第 18 頁", "desc": "【解剖構造】項韌帶 (Nuchal lig.) 是棘上韌帶 (Supraspinous lig.) 在頸部向後上方擴展而成的強韌纖維隔膜，起自枕外隆凸 (External occipital protuberance) 與枕外嵴，向下附著於 C1–C7 棘突，提供斜方肌 (Trapezius) 與頭夾肌 (Splenius capitis) 附著。"},
+  {"id": "091", "category": "頸部", "region": "舌骨上下肌群", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/da9ff07293a5f5665b55.jpg", "answer": "hyoid bone", "source": "[Neck] 2015 Lab2 VB", "zh": "舌骨", "noteRef": "Neck 2 第 06 頁", "desc": "【解剖特色】位於 C3 椎骨高度的 U 型骨，全身唯一不與其他骨骼形成關節的骨頭，透過韌帶與舌骨上/下肌群 (Suprahyoid & Infrahyoid muscles) 懸掛，作為吞嚥與發音的活動支點。"},
+  {"id": "092", "category": "頸部", "region": "舌骨上下肌群", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/e61a3dc73d860565a21f.jpg", "answer": "digastric, posterior belly", "source": "[Neck] 2014 Lab2 VB", "zh": "二腹肌後腹", "noteRef": "Neck 2 第 07 頁", "desc": "【神經支配】顏面神經 (Facial n., CN VII) 二腹肌支 (Digastric br.)（前腹 Anterior belly 由 CN V3 下頷舌骨肌神經 Nerve to mylohyoid 支配）。\n【負責動作】吞嚥時向後上方拉提舌骨 (Hyoid bone)，或協助張口。"},
+  {"id": "093", "category": "頸部", "region": "舌骨上下肌群", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/8b83a116628310d8e58c.jpg", "answer": "stylohyoid", "source": "[Neck] 2015 Lab2 VB", "zh": "莖突舌骨肌", "noteRef": "Neck 2 第 07 頁", "desc": "【神經支配】顏面神經 (Facial n., CN VII) 莖突舌骨肌支 (Stylohyoid br.)。\n【負責動作】起自顳骨莖突 (Styloid process)，下端常分叉夾住二腹肌中間腱 (Intermediate tendon of digastric) 附著於舌骨 (Hyoid bone)，吞嚥時向後上方上提舌骨。"},
+  {"id": "094", "category": "頸部", "region": "舌骨上下肌群", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/aaa402a49fc46799ad42.jpg", "answer": "submandibular gland", "source": "[Neck] 2015 Lab2 VB", "zh": "下頷下腺", "noteRef": "Neck 2 第 09 頁", "desc": "【神經支配】顏面神經 (CN VII) 經鼓索神經 (Chorda tympani) → 下頷下神經節 (Submandibular ganglion) 換元後支配分泌。\n【解剖位置】位於下頷下三角 (Submandibular triangle) 內，以下頷舌骨肌 (Mylohyoid) 後緣為界分為較大的淺部與較小的深部。"},
+  {"id": "095", "category": "頸部", "region": "舌骨上下肌群", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/cffe262fea0895d37ccf.jpg", "answer": "hypoglossal n.", "source": "[Neck] 2015 Lab2 VB", "zh": "舌下神經 (CN XII)", "noteRef": "Neck 2 第 09 頁", "desc": "【頸部走形】從內頸動脈 (Internal carotid a., ICA) 與內頸靜脈 (Internal jugular v., IJV) 之間穿出，向前下方跨過外頸動脈 (ECA) 與舌動脈 (Lingual a.) 外側（位於二腹肌後腹 Posterior belly of digastric 深面），進入下頷下三角支配舌肌。"},
+  {"id": "096", "category": "頸部", "region": "舌骨上下肌群", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/fd3c501c13214345666f.jpg", "answer": "sternohyoid", "source": "[Neck] 2015 Lab2 VB", "zh": "胸骨舌骨肌", "noteRef": "Neck 2 第 10 頁", "desc": "【神經支配】頸襻 (Ansa cervicalis, C1–C3)。\n【負責動作】屬於舌骨下肌群 (Infrahyoid muscles) 淺層，吞嚥或發音後將舌骨 (Hyoid bone) 向下拉回原位。"},
+  {"id": "097", "category": "頸部", "region": "舌骨上下肌群", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/8f38f0bb719ea3b4c86c.jpg", "answer": "omohyoid", "source": "[Neck] 2015 Lab1 VB", "zh": "肩胛舌骨肌", "noteRef": "Neck 2 第 10 頁", "desc": "【神經支配】頸襻 (Ansa cervicalis, C1–C3)。\n【負責動作】分為上腹 (Superior belly) 與下腹 (Inferior belly)（中間腱以筋膜環固定於鎖骨），下拉並固定舌骨，且下腹可將頸後三角 (Posterior cervical triangle) 劃分為枕三角 (Occipital triangle) 與鎖骨上三角 (Supraclavicular triangle)。"},
+  {"id": "098", "category": "頸部", "region": "舌骨上下肌群", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/5d1cdba2a4f1818e90a8.jpg", "answer": "omohyoid", "source": "[Neck] 2015 Lab2 VB", "zh": "肩胛舌骨肌", "noteRef": "Neck 2 第 10 頁", "desc": "【神經支配】頸襻 (Ansa cervicalis, C1–C3)。\n【解剖標誌】上腹 (Superior belly) 橫跨頸動脈鞘 (Carotid sheath) 前方，是頸部手術尋找內頸靜脈 (Internal jugular v., IJV) 與頸總動脈 (Common carotid a., CCA) 的重要解剖地標。"},
+  {"id": "099", "category": "頸部", "region": "舌骨上下肌群", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/0d996576c9e2a75c9f6b.jpg", "answer": "sternothyroid", "source": "[Neck] 2015 Lab2 VB", "zh": "胸骨甲狀肌", "noteRef": "Neck 2 第 10 頁", "desc": "【神經支配】頸襻 (Ansa cervicalis, C1–C3)。\n【負責動作】位於胸骨舌骨肌 (Sternohyoid) 深面，向上附著於甲狀軟骨斜線 (Oblique line of thyroid cartilage)，收縮時下拉喉部，並限制甲狀腺 (Thyroid gland) 向上腫大的範圍。"},
+  {"id": "100", "category": "頸部", "region": "舌骨上下肌群", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/4c297a953469c8e3b63f.jpg", "answer": "thyrohyoid", "source": "[Neck] 2015 Lab2 VB", "zh": "甲狀舌骨肌", "noteRef": "Neck 2 第 10 頁", "desc": "【神經支配】第一頸神經前支 (C1) 經由舌下神經 (Hypoglossal n., CN XII) 伴行分支支配（唯一不由頸襻 Ansa cervicalis 支配的舌骨下肌！）。\n【負責動作】下拉舌骨 (Hyoid bone)，或在舌骨固定時上提喉部（唱高音或吞嚥時）。"},
+  {"id": "101", "category": "頸部", "region": "頸動脈鞘與甲狀腺", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/3d39f740dc5625bdc481.jpg", "answer": "common carotid a.", "source": "[Neck] 2014 Lab2 VB", "zh": "頸總動脈", "noteRef": "Neck 2 第 19 頁", "desc": "【血管來源】右側起自頭臂動脈幹 (Brachiocephalic trunk)，左側直接起自主動脈弓 (Aortic arch)；行走於頸動脈鞘 (Carotid sheath) 內側，在甲狀軟骨 (Thyroid cartilage) 上緣（C3/C4 交界處）分為內頸動脈 (ICA) 與外頸動脈 (ECA)。"},
+  {"id": "102", "category": "頸部", "region": "頸動脈鞘與甲狀腺", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/f8fcdeb7f369fda4df9a.jpg", "answer": "external carotid a.", "source": "[Neck] Lab1 VB", "zh": "外頸動脈", "noteRef": "Neck 2 第 20–21 頁", "desc": "【主要分支】在頸部有分支（內頸動脈 ICA 無分支）：前側發甲狀腺上動脈 (Superior thyroid a.)、舌動脈 (Lingual a.)、顏面動脈 (Facial a.)；內側發咽升動脈 (Ascending pharyngeal a.)；後側發枕動脈 (Occipital a.)、耳後動脈 (Posterior auricular a.)。"},
+  {"id": "103", "category": "頸部", "region": "頸動脈鞘與甲狀腺", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/58767ffae8e8bec45eee.jpg", "answer": "internal carotid a.", "source": "[Neck] 2013 Lab2 VB", "zh": "內頸動脈", "noteRef": "Neck 2 第 19 頁", "desc": "【解剖特色】起始處膨大為頸動脈竇 (Carotid sinus，壓力受器，由舌咽神經 CN IX 支配)；在頸部無任何分支，直接向上穿入顳骨頸動脈管 (Carotid canal) 供應腦部與眼眶。"},
+  {"id": "104", "category": "頸部", "region": "頸動脈鞘與甲狀腺", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/99db1d34a67d9242da1f.jpg", "answer": "superior thyroid a.", "source": "[Neck] 2013 Lab2 VB", "zh": "甲狀腺上動脈", "noteRef": "Neck 2 第 20 頁 / 第 25 頁", "desc": "【血管來源】外頸動脈 (External carotid a., ECA) 第一個前側分支，向下供應甲狀腺 (Thyroid gland) 上極並發出喉上動脈 (Superior laryngeal a.)。\n【手術關鍵】靠近甲狀腺上極時與「喉上神經外支 (External laryngeal n.)」緊密伴行，結紮時須貼近腺體以免傷及神經導致聲音低沉。"},
+  {"id": "105", "category": "頸部", "region": "頸動脈鞘與甲狀腺", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/9510c43bb67e1e9b0014.jpg", "answer": "internal jugular v.", "source": "[Neck] 2015 Lab2 VB", "zh": "內頸靜脈", "noteRef": "Neck 2 第 23 頁", "desc": "【解剖位置】延續乙狀竇 (Sigmoid sinus) 穿出頸靜脈孔 (Jugular foramen)，位於頸動脈鞘 (Carotid sheath) 最外側（頸總/內頸動脈外側），向下與鎖骨下靜脈 (Subclavian v.) 匯合為頭臂靜脈 (Brachiocephalic v.)。"},
+  {"id": "106", "category": "頸部", "region": "頸動脈鞘與甲狀腺", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/5029d8e8664e24d133a2.jpg", "answer": "vagus n.", "source": "[Neck] 2014 Lab2 VB", "zh": "迷走神經 (CN X)", "noteRef": "Neck 2 第 18 頁", "desc": "【解剖位置】位於頸動脈鞘 (Carotid sheath) 內，夾在內頸靜脈 (Internal jugular v., IJV) 與頸總/內頸動脈 (CCA/ICA) 之間的後方溝槽內，向下發出喉上神經 (Superior laryngeal n.) 與喉返神經 (Recurrent laryngeal n.)。"},
+  {"id": "107", "category": "頸部", "region": "頸動脈鞘與甲狀腺", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/a32428e9004f000938a5.jpg", "answer": "superior cervical ganglion", "source": "[Neck] Lab5 VB", "zh": "頸上神經節", "noteRef": "Neck 2 第 32 頁", "desc": "【功能定位】頸交感神經幹 (Cervical sympathetic trunk) 最大的神經節，位於 C1–C2 橫突前方（頸動脈鞘 Carotid sheath 後方），發出節後交感纖維隨血管攀附至頭頸部（如瞳孔擴張肌 Dilator pupillae、上瞼板肌 Superior tarsal m.、汗腺）。"},
+  {"id": "108", "category": "頸部", "region": "頸動脈鞘與甲狀腺", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/238d8b2bdcf86bf6e720.jpg", "answer": "thyroid gland", "source": "[Neck] 2015 Lab2 VB", "zh": "甲狀腺", "noteRef": "Neck 2 第 24–26 頁", "desc": "【解剖位置】包覆於氣管 (Trachea) 前壁與側壁（C5–T1 高度），峽部 (Isthmus) 覆蓋第 2–4 氣管軟骨環；由甲狀腺上動脈 (Superior thyroid a.) 與甲狀腺下動脈 (Inferior thyroid a.) 供應。"},
+  {"id": "109", "category": "頸部", "region": "頸動脈鞘與甲狀腺", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/fd44f1cc4625cad4ef7b.jpg", "answer": "inferior thyroid v.", "source": "[Neck] 2015 Lab5 VB", "zh": "甲狀腺下靜脈", "noteRef": "Neck 2 第 26 頁", "desc": "【引流路徑】起自甲狀腺 (Thyroid gland) 下極靜脈叢，向下走形於氣管 (Trachea) 前方，直接注入左、右頭臂靜脈 (Brachiocephalic vv.)（註：甲狀腺上、中靜脈 Superior & Middle thyroid vv. 則注入內頸靜脈 IJV）。"},
+  {"id": "110", "category": "頸部", "region": "頸動脈鞘與甲狀腺", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/56061631ac9077e5f6ff.jpg", "answer": "thyrocervical trunk", "source": "[Neck] 2013 Lab3 VB", "zh": "甲狀頸幹", "noteRef": "Neck 2 第 29 頁", "desc": "【血管來源】鎖骨下動脈 (Subclavian a.) 第一段上方短幹，發出四條分支：甲狀腺下動脈 (Inferior thyroid a.)、頸升動脈 (Ascending cervical a.)、頸橫動脈 (Transverse cervical a.)、肩胛上動脈 (Suprascapular a.)。"},
+  {"id": "111", "category": "頸部", "region": "頸動脈鞘與甲狀腺", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/af7b7ef027850c81f111.jpg", "answer": "vertebral a.", "source": "[Neck] 2014 Lab3 VB", "zh": "椎動脈", "noteRef": "Neck 2 第 29 頁", "desc": "【血管走形】鎖骨下動脈 (Subclavian a.) 第一段最內側上方分支，向上穿入第 6 頸椎 (C6) 橫突孔 (Transverse foramen)（不經過 C7 橫突孔），一路上行至枕骨大孔 (Foramen magnum) 入顱。"},
+  {"id": "112", "category": "頸部", "region": "頸動脈鞘與甲狀腺", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/33c28dfff95583bb403e.jpg", "answer": "recurrent laryngeal n.", "source": "[Neck] 2015 Lab5 VB", "zh": "喉返神經", "noteRef": "Neck 2 第 25 頁 / 第 39 頁", "desc": "【走形與支配】右側繞右鎖骨下動脈 (Right subclavian a.)，左側繞主動脈弓 (Aortic arch) 後上行於氣管食道溝 (Tracheoesophageal groove)，與甲狀腺下動脈 (Inferior thyroid a.) 交叉；支配除環甲肌 (Cricothyroid) 外的所有喉部內在肌，並負責聲門下黏膜感覺。"},
+  {"id": "113", "category": "頸部", "region": "頸根與椎前", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/033296edea26a16eb817.jpg", "answer": "anterior scalene", "source": "[Neck] 2015 Lab3 VB", "zh": "前斜角肌", "noteRef": "Neck 2 第 27 頁", "desc": "【解剖標誌】止於第一肋骨斜角肌結節 (Scalene tubercle of 1st rib)：其前方有膈神經 (Phrenic n.) 與鎖骨下靜脈 (Subclavian v.)；後方（與中斜角肌 Middle scalene 之間隙）有臂神經叢 (Brachial plexus) 與鎖骨下動脈 (Subclavian a.) 通過。"},
+  {"id": "114", "category": "頸部", "region": "頸根與椎前", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/d6bc622a13f58efaab27.jpg", "answer": "phrenic n.", "source": "[Neck] 2015 Lab3 VB", "zh": "膈神經", "noteRef": "Neck 2 第 13 頁 / 第 27 頁", "desc": "【神經來源】起自 C3, C4, C5 頸神經前支（主要為 C4），緊貼前斜角肌 (Anterior scalene) 前表面（椎前筋膜 Prevertebral fascia 深面）由外上向內下斜行進入胸腔支配橫膈膜 (Diaphragm)。"},
+  {"id": "115", "category": "頸部", "region": "頸根與椎前", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/3380e1342f691c26a60d.jpg", "answer": "middle scalene", "source": "[Neck] 2014 Lab3 VB", "zh": "中斜角肌", "noteRef": "Neck 2 第 27 頁", "desc": "【解剖位置】斜角肌群中最大最長者，止於第一肋骨上表面（鎖骨下動脈溝 Groove for subclavian a. 後方），與前斜角肌 (Anterior scalene) 共同夾出「斜角肌間隙 (Interscalene triangle)」。"},
+  {"id": "116", "category": "頸部", "region": "頸根與椎前", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/a5dbdb08128f8c1fa361.jpg", "answer": "posterior scalene", "source": "[Neck] 2015 Lab3 VB", "zh": "後斜角肌", "noteRef": "Neck 2 第 27 頁", "desc": "【解剖位置】斜角肌群中最深且最靠後方者，向下附著於「第二肋骨 (2nd rib)」外側面，協助側屈頸部與吸氣時上提第二肋骨。"},
+  {"id": "117", "category": "頸部", "region": "頸根與椎前", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/080082d4a7832873640c.jpg", "answer": "longus capitis", "source": "[Neck] 2015 Lab5 VB", "zh": "頭長肌", "noteRef": "Neck 2 第 26 頁", "desc": "【神經支配】C1–C3 頸神經前支。\n【負責動作】位於頸椎前外側（頸長肌 Longus colli 外上方），附著於枕骨基底部 (Basilar part of occipital bone)，收縮時使頭部前屈（點頭）。"},
+  {"id": "118", "category": "頸部", "region": "頸根與椎前", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/ab7f52957947d3629f42.jpg", "answer": "longus colli", "source": "[Neck] 2013 Lab5 VB", "zh": "頸長肌", "noteRef": "Neck 2 第 26 頁", "desc": "【神經支配】C2–C6 頸神經前支。\n【負責動作】緊貼頸椎與上胸椎椎體前表面（咽後間隙 Retropharyngeal space 後方），雙側收縮屈曲頸部，單側協助側屈與旋轉。"},
+  {"id": "119", "category": "頸部", "region": "喉", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/f5e9d160677afc977a32.jpg", "answer": "thyroid cartilage", "source": "[Neck] 2015 Lab2 VB", "zh": "甲狀軟骨", "noteRef": "Neck 2 第 34 頁", "desc": "【解剖構造】喉部最大的透明軟骨 (Hyaline cartilage)，左右兩板在前方匯合形成喉結 (Laryngeal prominence)，上方借甲狀舌骨膜 (Thyrohyoid membrane) 懸掛於舌骨 (Hyoid bone)。"},
+  {"id": "120", "category": "頸部", "region": "喉", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/c3da49311a05d7acbf78.jpg", "answer": "cricoid cartilage", "source": "[Neck] 2015 Lab2 VB", "zh": "環狀軟骨", "noteRef": "Neck 2 第 34 頁", "desc": "【解剖特色】位於 C6 高度，是整個呼吸道中「唯一形成完整 360 度環狀」的透明軟骨（前窄後寬如印章戒指），下接氣管 (Trachea)。"},
+  {"id": "121", "category": "頸部", "region": "喉", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/39afc8d774d2be7ea584.jpg", "answer": "arytenoid cartilage", "source": "[Neck] 2015 Lab5 VB", "zh": "杓狀軟骨", "noteRef": "Neck 2 第 35 頁", "desc": "【解剖功能】成對的金字塔形軟骨，坐落於環狀軟骨板 (Lamina of cricoid cartilage) 上緣；前方聲帶突 (Vocal process) 附著聲帶韌帶 (Vocal lig.)，外側肌突 (Muscular process) 供環杓後肌/側肌附著以控制聲帶開閉。"},
+  {"id": "122", "category": "頸部", "region": "喉", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/0fbfae6ea574cb3c13ec.jpg", "answer": "epiglottis", "source": "[Neck] 2014 Lab5 VB", "zh": "會厭（會厭軟骨）", "noteRef": "Neck 2 第 35 頁", "desc": "【解剖功能】葉片狀的彈性軟骨 (Elastic cartilage)，下端借甲狀會厭韌帶 (Thyroepiglottic lig.) 附著於甲狀軟骨 (Thyroid cartilage) 內面；吞嚥時喉部上提使會厭 (Epiglottis) 向後下蓋住喉口 (Laryngeal inlet)，防止食物誤入氣管。"},
+  {"id": "123", "category": "頸部", "region": "喉", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/317ea45b38c21da65b0c.jpg", "answer": "vestibular fold", "source": "[Neck] 2015 Lab5 VB", "zh": "前庭襞（假聲帶）", "noteRef": "Neck 2 第 36 頁", "desc": "【解剖位置】位於真聲帶 (Vocal fold) 上方，內含前庭韌帶 (Vestibular lig.)，兩側前庭襞之間的裂隙稱為前庭裂 (Rima vestibuli)，主要起保護喉部與閉氣作用，不參與發聲。"},
+  {"id": "124", "category": "頸部", "region": "喉", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/8d33b4d88c97631b0605.jpg", "answer": "vocal fold", "source": "[Neck] 2015 Lab5 VB", "zh": "聲襞（真聲帶）", "noteRef": "Neck 2 第 36 頁", "desc": "【解剖構造】內含聲帶韌帶 (Vocal lig.) 與聲帶肌 (Vocalis m.)，表面覆蓋複層扁平上皮 (Stratified squamous epithelium) 以耐受氣流振動摩擦，負責發聲。"},
+  {"id": "125", "category": "頸部", "region": "喉", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/b3bc720937db3920256e.jpg", "answer": "cricothyroid", "source": "[Neck] 2014 Lab2 VB", "zh": "環甲肌", "noteRef": "Neck 2 第 38 頁", "desc": "【神經支配】迷走神經 (CN X) 的喉上神經外支 (External laryngeal n.)（唯一不由喉返神經 Recurrent laryngeal n. 支配的喉內在肌！）。\n【負責動作】向前下方傾斜甲狀軟骨 (Thyroid cartilage)，拉緊聲帶以提高音調（高音肌）。"},
+  {"id": "126", "category": "頸部", "region": "喉", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/788a17f6c8da4fbb2447.jpg", "answer": "thyroarytenoid", "source": "[Neck] 2015 Lab 5 VB", "zh": "甲杓肌", "noteRef": "Neck 2 第 38 頁", "desc": "【神經支配】喉返神經 (Recurrent laryngeal n., CN X)。\n【負責動作】向前拉動杓狀軟骨 (Arytenoid cartilage) 使聲帶縮短、鬆弛以降低音調（其內側部分特化為聲帶肌 Vocalis m.，微調聲帶張力）。"},
+  {"id": "127", "category": "頸部", "region": "喉", "img": "https://tbpotato.github.io/m114-anatomy-quiz/e_final2/images/4972957f1ede9586fe31.jpg", "answer": "posterior cricoarytenoid", "source": "[Neck] 2015 Lab 5 VB", "zh": "環杓後肌", "noteRef": "Neck 2 第 38 頁", "desc": "【神經支配】喉返神經 (Recurrent laryngeal n., CN X)。\n【負責動作】全身「唯一能外展聲帶（打開聲門裂 Rima glottidis）」的肌肉！雙側受損會導致聲帶無法打開而窒息。"}
+];
+
+// 合併兩大題庫並給予唯一 uid（避免兩份題庫原本都有 001~127 造成 ID 衝突）
+const ALL_DATA = [
+  ...DATA_PART1.map(item => ({
+    ...item,
+    uid: 'P1_' + item.id,
+    examPart: '範圍1',
+    zh: item.zh || '',
+    noteRef: item.noteRef || '',
+    desc: item.desc || ''
+  })),
+  ...DATA_PART2.map(item => ({
+    ...item,
+    uid: 'P2_' + item.id,
+    examPart: '範圍2',
+    zh: item.zh || '',
+    noteRef: item.noteRef || '',
+    desc: item.desc || ''
+  }))
+];
+
+const UNIQUE_ANSWERS = [...new Set(ALL_DATA.map(q => q.answer))];
+const MAJOR_ORDER = ['骨盆與會陰', '下肢', '頭部', '頸部'];
+
+const WRONG_STORAGE_KEY = 'anatomy_merged_wrong_uids_v1';
+const NOTE_STORAGE_KEY = 'anatomy_merged_user_notes_v1';
+
+let savedWrongIds = new Set(JSON.parse(localStorage.getItem(WRONG_STORAGE_KEY) || '[]'));
+let userNotes = JSON.parse(localStorage.getItem(NOTE_STORAGE_KEY) || '{}');
+
+let currentPool = [];
+let currentIndex = 0;
+let score = 0;
+let wrongRecords = [];
+let answeredCurrent = false;
+let quizMode = 'mc'; // 'mc' | 'spell'
+
+// 字卡狀態
+let fcDeck = [];
+let fcIndex = 0;
+let fcFlipped = false;
+
+function saveWrongToStorage() {
+  localStorage.setItem(WRONG_STORAGE_KEY, JSON.stringify([...savedWrongIds]));
+  refreshAllFilterUI();
+}
+
+function addWrongUid(uid) {
+  savedWrongIds.add(uid);
+  saveWrongToStorage();
+}
+
+function removeWrongUid(uid) {
+  savedWrongIds.delete(uid);
+  saveWrongToStorage();
+}
+
+function clearAllSavedWrong() {
+  if (savedWrongIds.size === 0) return;
+  if (confirm(`確定要清空全部 ${savedWrongIds.size} 題累積錯題紀錄嗎？`)) {
+    savedWrongIds.clear();
+    saveWrongToStorage();
+  }
+}
+
+// 取得目前篩選條件下的題目陣列
+function getFilteredQuestions(sourceMode, majorVal, minorVal) {
+  let list = sourceMode === 'WRONG_ONLY'
+    ? ALL_DATA.filter(q => savedWrongIds.has(q.uid))
+    : ALL_DATA;
+
+  if (majorVal && majorVal !== 'ALL') {
+    list = list.filter(q => q.category === majorVal);
+  }
+  if (minorVal && minorVal !== 'ALL') {
+    list = list.filter(q => q.region === minorVal);
+  }
+  return list;
+}
+
+// 動態更新首頁所有下拉選單的題數與小章節清單
+function refreshAllFilterUI() {
+  const totalWrong = savedWrongIds.size;
+  document.getElementById('saved-wrong-badge').textContent = `累積錯題：${totalWrong} 題`;
+
+  const sourceSelect = document.getElementById('pool-source-select');
+  sourceSelect.options[0].textContent = `📚 全部總題庫 (${ALL_DATA.length} 題)`;
+  sourceSelect.options[1].textContent = `🔥 僅限累積錯題 (${totalWrong} 題)`;
+
+  const sourceMode = sourceSelect.value;
+  const basePool = sourceMode === 'WRONG_ONLY'
+    ? ALL_DATA.filter(q => savedWrongIds.has(q.uid))
+    : ALL_DATA;
+
+  // 重建大章節選單（保留目前選取的值）
+  const majorSelect = document.getElementById('major-select');
+  const prevMajor = majorSelect.value;
+  majorSelect.innerHTML = `<option value="ALL">全部大章節混合 (${basePool.length} 題)</option>`;
+
+  MAJOR_ORDER.forEach(cat => {
+    const cnt = basePool.filter(q => q.category === cat).length;
+    const opt = document.createElement('option');
+    opt.value = cat;
+    opt.textContent = `${cat} (${cnt} 題)`;
+    majorSelect.appendChild(opt);
+  });
+  if ([...majorSelect.options].some(o => o.value === prevMajor)) {
+    majorSelect.value = prevMajor;
+  }
+
+  rebuildMinorSelect();
+  document.getElementById('clear-wrong-btn').disabled = (totalWrong === 0);
+}
+
+function rebuildMinorSelect() {
+  const sourceMode = document.getElementById('pool-source-select').value;
+  const majorVal = document.getElementById('major-select').value;
+  const minorSelect = document.getElementById('minor-select');
+  const prevMinor = minorSelect.value;
+
+  const baseForMinor = getFilteredQuestions(sourceMode, majorVal, 'ALL');
+  minorSelect.innerHTML = `<option value="ALL">全部小章節混合 (${baseForMinor.length} 題)</option>`;
+
+  // 依題庫出現順序收集小章節
+  const regionSource = majorVal === 'ALL' ? ALL_DATA : ALL_DATA.filter(q => q.category === majorVal);
+  const seenRegions = [];
+  regionSource.forEach(q => {
+    const key = majorVal === 'ALL' ? `${q.category}｜${q.region}` : q.region;
+    if (!seenRegions.some(r => r.value === q.region && r.category === q.category)) {
+      seenRegions.push({ category: q.category, value: q.region, label: key });
+    }
+  });
+
+  seenRegions.forEach(r => {
+    const cnt = baseForMinor.filter(q => q.category === r.category && q.region === r.value).length;
+    if (sourceMode === 'WRONG_ONLY' && cnt === 0) return; // 錯題模式下隱藏 0 題的小章節
+    const opt = document.createElement('option');
+    opt.value = r.value;
+    opt.textContent = `${r.label} (${cnt} 題)`;
+    minorSelect.appendChild(opt);
+  });
+
+  if ([...minorSelect.options].some(o => o.value === prevMinor)) {
+    minorSelect.value = prevMinor;
+  }
+
+  updateFilteredCount();
+}
+
+function onSourceOrMajorChange() {
+  refreshAllFilterUI();
+}
+
+function onMajorChange() {
+  rebuildMinorSelect();
+}
+
+function updateFilteredCount() {
+  const sourceMode = document.getElementById('pool-source-select').value;
+  const majorVal = document.getElementById('major-select').value;
+  const minorVal = document.getElementById('minor-select').value;
+
+  const matched = getFilteredQuestions(sourceMode, majorVal, minorVal);
+  const count = matched.length;
+  document.getElementById('matched-count-label').textContent = count;
+
+  const numInput = document.getElementById('num-input');
+  numInput.max = Math.max(1, count);
+  if (sourceMode === 'WRONG_ONLY' || parseInt(numInput.value) > count) {
+    numInput.value = Math.max(1, count);
+  }
+
+  // 計算符合目前大/小章節條件的「累積錯題數」，決定字卡按鈕狀態
+  const matchedWrong = getFilteredQuestions('WRONG_ONLY', majorVal, minorVal);
+  const fcBtn = document.getElementById('open-fc-btn');
+  fcBtn.textContent = `🗂️ 此章節錯題字卡 (${matchedWrong.length} 題)`;
+  fcBtn.disabled = (matchedWrong.length === 0);
+}
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function hideAllPanels() {
+  ['setup-panel', 'quiz-panel', 'result-panel', 'flashcard-panel', 'directory-panel'].forEach(id => {
+    document.getElementById(id).classList.add('hidden');
+  });
+}
+
+// --- 測驗邏輯 ---
+function startQuiz(retrySessionWrongOnly) {
+  quizMode = document.getElementById('mode-select').value;
+
+  if (retrySessionWrongOnly) {
+    if (wrongRecords.length === 0) return;
+    currentPool = shuffle(wrongRecords.map(r => r.question));
+  } else {
+    const sourceMode = document.getElementById('pool-source-select').value;
+    const majorVal = document.getElementById('major-select').value;
+    const minorVal = document.getElementById('minor-select').value;
+    const filtered = getFilteredQuestions(sourceMode, majorVal, minorVal);
+
+    if (filtered.length === 0) {
+      alert('目前篩選條件下沒有任何題目！請調整大／小章節或題庫來源。');
+      return;
+    }
+
+    let num = parseInt(document.getElementById('num-input').value) || filtered.length;
+    num = Math.min(Math.max(1, num), filtered.length);
+    currentPool = shuffle(filtered).slice(0, num);
+  }
+
+  currentIndex = 0;
+  score = 0;
+  wrongRecords = [];
+
+  hideAllPanels();
+  document.getElementById('quiz-panel').classList.remove('hidden');
+  document.getElementById('mode-badge').textContent = quizMode === 'spell' ? '⌨️ 嚴格拼字模式' : '四選一模式';
+  renderQuestion();
+}
+
+function buildOptions(q) {
+  // 優先從同一小章節挑選干擾項，不足再從同大章節與全部題庫補足
+  const sameMinor = ALL_DATA.filter(d => d.category === q.category && d.region === q.region && d.answer !== q.answer);
+  const sameMajor = ALL_DATA.filter(d => d.category === q.category && d.region !== q.region && d.answer !== q.answer);
+  const others = ALL_DATA.filter(d => d.category !== q.category && d.answer !== q.answer);
+
+  const chosenSet = new Set([q.answer]);
+  const distractors = [];
+
+  for (const item of shuffle(sameMinor).concat(shuffle(sameMajor)).concat(shuffle(others))) {
+    if (!chosenSet.has(item.answer)) {
+      chosenSet.add(item.answer);
+      distractors.push(item.answer);
+      if (distractors.length === 3) break;
+    }
+  }
+  return shuffle([q.answer, ...distractors]);
+}
+
+function renderQuestion() {
+  answeredCurrent = false;
+  const q = currentPool[currentIndex];
+  document.getElementById('progress-text').textContent = `第 ${currentIndex + 1} / ${currentPool.length} 題 (答對: ${score})`;
+  document.getElementById('region-text').textContent = `${q.category}｜${q.region}`;
+  document.getElementById('q-img').src = q.img;
+  document.getElementById('feedback-text').textContent = '';
+  document.getElementById('detail-box').classList.add('hidden');
+  document.getElementById('next-btn').classList.add('hidden');
+
+  const masteredBtn = document.getElementById('remove-mastered-btn');
+  masteredBtn.classList.add('hidden');
+  masteredBtn.disabled = false;
+  masteredBtn.textContent = '✅ 已學會，移出累積錯題';
+
+  const optBox = document.getElementById('options-box');
+  const spellBox = document.getElementById('spelling-box');
+
+  if (quizMode === 'mc') {
+    spellBox.classList.add('hidden');
+    optBox.classList.remove('hidden');
+
+    const options = buildOptions(q);
+    optBox.innerHTML = '';
+    options.forEach((opt, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'opt-btn';
+      btn.textContent = `${idx + 1}. ${opt}`;
+      btn.onclick = () => checkMCAnswer(btn, opt, q);
+      optBox.appendChild(btn);
+    });
+  } else {
+    optBox.classList.add('hidden');
+    spellBox.classList.remove('hidden');
+
+    const input = document.getElementById('spell-input');
+    const submitBtn = document.getElementById('spell-submit-btn');
+    input.value = '';
+    input.disabled = false;
+    input.className = 'spelling-input';
+    submitBtn.disabled = false;
+    setTimeout(() => input.focus(), 50);
+  }
+}
+
+function showExplanationAndNote(q) {
+  const detailBox = document.getElementById('detail-box');
+  document.getElementById('detail-zh').textContent = `${q.answer}${q.zh ? '（' + q.zh + '）' : ''}`;
+  document.getElementById('detail-note').textContent = q.noteRef ? `📖 共筆出處：${q.noteRef}` : `📌 考題來源：${q.source}`;
+  document.getElementById('detail-desc').textContent = q.desc || `【考題出處】${q.source}\n【章節分類】${q.category} - ${q.region}`;
+
+  const noteInput = document.getElementById('user-note-input');
+  const noteStatus = document.getElementById('user-note-status');
+  noteInput.value = userNotes[q.uid] || '';
+  noteStatus.textContent = userNotes[q.uid] ? '📌 已載入筆記' : '';
+
+  detailBox.classList.remove('hidden');
+}
+
+function checkMCAnswer(selectedBtn, chosenAns, q) {
+  if (answeredCurrent) return;
+  answeredCurrent = true;
+
+  const buttons = document.querySelectorAll('.opt-btn');
+  buttons.forEach(b => {
+    b.disabled = true;
+    if (b.textContent.replace(/^\d+\.\s*/, '') === q.answer) {
+      b.classList.add('correct');
+    }
+  });
+
+  const fb = document.getElementById('feedback-text');
+  if (chosenAns === q.answer) {
+    score++;
+    fb.style.color = '#155724';
+    fb.textContent = `⭕ 答對了！ (${q.source})`;
+    if (savedWrongIds.has(q.uid)) {
+      document.getElementById('remove-mastered-btn').classList.remove('hidden');
+    }
+  } else {
+    selectedBtn.classList.add('wrong');
+    fb.style.color = '#721c24';
+    fb.textContent = `❌ 答錯了！正確答案是：${q.answer}`;
+    wrongRecords.push({ question: q, chosen: chosenAns });
+    addWrongUid(q.uid);
+  }
+
+  showExplanationAndNote(q);
+  showNextButton();
+}
+
+function checkSpellingAnswer() {
+  if (answeredCurrent) return;
+  const input = document.getElementById('spell-input');
+  const rawVal = input.value.trim(); // 僅去除前後空白，其餘大小寫、空格、句點完全嚴格比對
+  if (!rawVal) {
+    input.focus();
+    return;
+  }
+
+  answeredCurrent = true;
+  input.disabled = true;
+  document.getElementById('spell-submit-btn').disabled = true;
+
+  const q = currentPool[currentIndex];
+  const fb = document.getElementById('feedback-text');
+
+  if (rawVal === q.answer) {
+    score++;
+    input.classList.add('correct');
+    fb.style.color = '#155724';
+    fb.textContent = `⭕ 完全正確！ (${q.source})`;
+    if (savedWrongIds.has(q.uid)) {
+      document.getElementById('remove-mastered-btn').classList.remove('hidden');
+    }
+  } else {
+    input.classList.add('wrong');
+    fb.style.color = '#721c24';
+    fb.innerHTML = `❌ 拼字不符！<br>你的輸入：<code>${escapeHtml(rawVal)}</code><br>標準答案：<code>${escapeHtml(q.answer)}</code>`;
+    wrongRecords.push({ question: q, chosen: `[手打] ${rawVal}` });
+    addWrongUid(q.uid);
+  }
+
+  showExplanationAndNote(q);
+  showNextButton();
+}
+
+function removeCurrentFromSaved() {
+  const q = currentPool[currentIndex];
+  removeWrongUid(q.uid);
+  const btn = document.getElementById('remove-mastered-btn');
+  btn.textContent = '✔ 已從錯題庫移除';
+  btn.disabled = true;
+}
+
+function showNextButton() {
+  const nextBtn = document.getElementById('next-btn');
+  nextBtn.textContent = currentIndex + 1 < currentPool.length ? '下一題 ➔' : '查看成績與錯題本 📊';
+  nextBtn.classList.remove('hidden');
+}
+
+function nextQuestion() {
+  currentIndex++;
+  if (currentIndex < currentPool.length) {
+    renderQuestion();
+  } else {
+    finishQuiz();
+  }
+}
+
+function finishQuiz() {
+  hideAllPanels();
+  document.getElementById('result-panel').classList.remove('hidden');
+
+  const totalDone = answeredCurrent ? currentIndex + 1 : currentIndex;
+  const rate = totalDone > 0 ? ((score / totalDone) * 100).toFixed(1) : 0;
+  document.getElementById('score-summary').textContent = `📊 測驗結果：答對 ${score} / ${totalDone} 題（正確率 ${rate}%）`;
+
+  const retryBtn = document.getElementById('retry-wrong-btn');
+  const fcBtn = document.getElementById('session-fc-btn');
+  const dlBtn = document.getElementById('download-btn');
+  const listDiv = document.getElementById('wrong-list');
+
+  if (wrongRecords.length === 0) {
+    retryBtn.classList.add('hidden');
+    fcBtn.classList.add('hidden');
+    dlBtn.classList.add('hidden');
+    listDiv.innerHTML = '<p style="font-size:18px; color:#155724; font-weight:bold;">🎉 太厲害了，本次作答沒有任何錯題！</p>';
+  } else {
+    retryBtn.classList.remove('hidden');
+    fcBtn.classList.remove('hidden');
+    dlBtn.classList.remove('hidden');
+    listDiv.innerHTML = `<h3>📝 本次錯題（共 ${wrongRecords.length} 題，已自動存入累積錯題庫）</h3>` + wrongRecords.map((r) => {
+      const q = r.question;
+      return `
+        <div class="wrong-card">
+          <img src="${q.img}" alt="錯題圖片">
+          <div style="flex:1;">
+            <div style="font-size:13px; color:#526b64;">[${q.examPart}] ${q.category} - ${q.region} (${q.source})</div>
+            <div style="font-size:17px; font-weight:bold; color:#155724; margin:5px 0;">✔ 正解：${escapeHtml(q.answer)}${q.zh ? '（' + escapeHtml(q.zh) + '）' : ''}</div>
+            <div style="font-size:14.5px; color:#721c24; margin-bottom:6px;">✘ 你的作答：${escapeHtml(r.chosen)}</div>
+            ${q.desc ? `<div style="font-size:13.5px; background:#f8faf9; padding:8px 10px; border-radius:6px; white-space:pre-line; line-height:1.5;">${escapeHtml(q.desc)}</div>` : ''}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+}
+
+// --- 字卡複習邏輯 ---
+function startFlashcards(sourceType) {
+  if (sourceType === 'SESSION') {
+    fcDeck = wrongRecords.map(r => r.question);
+  } else {
+    const majorVal = document.getElementById('major-select').value;
+    const minorVal = document.getElementById('minor-select').value;
+    fcDeck = getFilteredQuestions('WRONG_ONLY', majorVal, minorVal);
+  }
+
+  if (fcDeck.length === 0) {
+    alert('目前篩選條件下沒有累積錯題可製成字卡！');
+    return;
+  }
+
+  fcIndex = 0;
+  hideAllPanels();
+  document.getElementById('flashcard-panel').classList.remove('hidden');
+  renderFlashcard();
+}
+
+function renderFlashcard() {
+  if (fcDeck.length === 0) {
+    alert('🎉 恭喜！這批錯題字卡已經全部熟記並移除了！');
+    resetToSetup();
+    return;
+  }
+  if (fcIndex >= fcDeck.length) fcIndex = fcDeck.length - 1;
+  if (fcIndex < 0) fcIndex = 0;
+
+  fcFlipped = false;
+  const q = fcDeck[fcIndex];
+  document.getElementById('fc-progress').textContent = `字卡 ${fcIndex + 1} / ${fcDeck.length}`;
+  document.getElementById('fc-region').textContent = `${q.category}｜${q.region}`;
+  document.getElementById('fc-img').src = q.img;
+  document.getElementById('fc-answer-text').textContent = q.answer;
+  document.getElementById('fc-zh-text').textContent = q.zh || '';
+  document.getElementById('fc-source-text').textContent = `${q.noteRef ? '📖 ' + q.noteRef + ' ｜ ' : ''}出處：${q.source}`;
+
+  const descEl = document.getElementById('fc-desc-text');
+  const noteTxt = userNotes[q.uid] ? `\n\n📝【個人筆記】${userNotes[q.uid]}` : '';
+  if (q.desc || noteTxt) {
+    descEl.textContent = (q.desc || '') + noteTxt;
+    descEl.classList.remove('hidden');
+  } else {
+    descEl.classList.add('hidden');
+  }
+
+  document.getElementById('flashcard-box').classList.remove('flipped');
+  document.getElementById('fc-back').classList.add('hidden');
+  document.getElementById('fc-hint-text').textContent = '👆 點擊卡片或按 [空白鍵 Space] 翻面看答案';
+
+  const masteredBtn = document.getElementById('fc-mastered-btn');
+  if (savedWrongIds.has(q.uid)) {
+    masteredBtn.disabled = false;
+    masteredBtn.textContent = '✅ 已熟記 (移出錯題庫)';
+  } else {
+    masteredBtn.disabled = true;
+    masteredBtn.textContent = '✔ 已不在錯題庫中';
+  }
+}
+
+function flipFlashcard() {
+  fcFlipped = !fcFlipped;
+  const box = document.getElementById('flashcard-box');
+  const back = document.getElementById('fc-back');
+  const hint = document.getElementById('fc-hint-text');
+
+  if (fcFlipped) {
+    box.classList.add('flipped');
+    back.classList.remove('hidden');
+    hint.textContent = '👆 再次點擊或按 [空白鍵 Space] 隱藏答案';
+  } else {
+    box.classList.remove('flipped');
+    back.classList.add('hidden');
+    hint.textContent = '👆 點擊卡片或按 [空白鍵 Space] 翻面看答案';
+  }
+}
+
+function nextFlashcard() {
+  if (fcDeck.length === 0) return;
+  fcIndex = (fcIndex + 1) % fcDeck.length;
+  renderFlashcard();
+}
+
+function prevFlashcard() {
+  if (fcDeck.length === 0) return;
+  fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+  renderFlashcard();
+}
+
+function shuffleFlashcards() {
+  fcDeck = shuffle(fcDeck);
+  fcIndex = 0;
+  renderFlashcard();
+}
+
+function markFlashcardMastered() {
+  const q = fcDeck[fcIndex];
+  removeWrongUid(q.uid);
+  fcDeck.splice(fcIndex, 1);
+  renderFlashcard();
+}
+
+// --- 分章節總表與錯題庫檢視 ---
+function openDirectory() {
+  hideAllPanels();
+  document.getElementById('directory-panel').classList.remove('hidden');
+
+  const dirMajor = document.getElementById('dir-major-select');
+  if (dirMajor.options.length <= 1) {
+    MAJOR_ORDER.forEach(cat => {
+      const cnt = ALL_DATA.filter(q => q.category === cat).length;
+      const opt = document.createElement('option');
+      opt.value = cat;
+      opt.textContent = `${cat} (${cnt} 題)`;
+      dirMajor.appendChild(opt);
+    });
+  }
+  onDirMajorChange();
+}
+
+function onDirMajorChange() {
+  const majorVal = document.getElementById('dir-major-select').value;
+  const dirMinor = document.getElementById('dir-minor-select');
+  dirMinor.innerHTML = '<option value="ALL">全部小章節</option>';
+
+  const pool = majorVal === 'ALL' ? ALL_DATA : ALL_DATA.filter(q => q.category === majorVal);
+  const seen = new Set();
+  pool.forEach(q => {
+    const label = majorVal === 'ALL' ? `${q.category}｜${q.region}` : q.region;
+    if (!seen.has(q.region)) {
+      seen.add(q.region);
+      const opt = document.createElement('option');
+      opt.value = q.region;
+      opt.textContent = label;
+      dirMinor.appendChild(opt);
+    }
+  });
+  renderDirectory();
+}
+
+function renderDirectory() {
+  const majorVal = document.getElementById('dir-major-select').value;
+  const minorVal = document.getElementById('dir-minor-select').value;
+  const kw = document.getElementById('dir-search').value.trim().toLowerCase();
+  const onlyWrong = document.getElementById('dir-only-wrong').checked;
+
+  const filtered = ALL_DATA.filter(q => {
+    if (majorVal !== 'ALL' && q.category !== majorVal) return false;
+    if (minorVal !== 'ALL' && q.region !== minorVal) return false;
+    if (onlyWrong && !savedWrongIds.has(q.uid)) return false;
+    if (kw) {
+      const hay = `${q.answer} ${q.zh} ${q.category} ${q.region} ${q.source} ${q.desc} ${userNotes[q.uid] || ''}`.toLowerCase();
+      if (!hay.includes(kw)) return false;
+    }
+    return true;
+  });
+
+  const listDiv = document.getElementById('directory-list');
+  if (filtered.length === 0) {
+    listDiv.innerHTML = '<p style="color:#526b64;">找不到符合條件的題目。</p>';
+    return;
+  }
+
+  // 依「大章節｜小章節」分組顯示
+  const groups = {};
+  filtered.forEach(q => {
+    const gKey = `${q.category}｜${q.region}`;
+    if (!groups[gKey]) groups[gKey] = [];
+    groups[gKey].push(q);
+  });
+
+  listDiv.innerHTML = Object.entries(groups).map(([gTitle, items]) => {
+    const wrongInGroup = items.filter(q => savedWrongIds.has(q.uid)).length;
+    const cardsHtml = items.map(q => {
+      const isWrong = savedWrongIds.has(q.uid);
+      return `
+        <div class="wrong-card" style="background:${isWrong ? '#fffafa' : '#fcfdfd'}; border-left:${isWrong ? '5px solid #dc3545' : '1px solid #e0e0e0'};">
+          <img src="${q.img}" loading="lazy" alt="${escapeHtml(q.answer)}">
+          <div style="flex:1;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+              <span style="font-size:17px; font-weight:800; color:#183b35;">${escapeHtml(q.answer)} ${q.zh ? `<span style="color:#2b7a78;">（${escapeHtml(q.zh)}）</span>` : ''}</span>
+              <button class="secondary" style="padding:3px 9px; font-size:12px;" onclick="toggleWrongFromDir('${q.uid}')">
+                ${isWrong ? '❌ 錯題中（點此移出）' : '➕ 加入錯題庫'}
+              </button>
+            </div>
+            <div style="font-size:12.5px; color:#526b64; margin:4px 0;">${q.noteRef ? `📖 ${escapeHtml(q.noteRef)} ｜ ` : ''}出處：${escapeHtml(q.source)}</div>
+            ${q.desc ? `<div style="font-size:13.5px; background:#f3f7f6; padding:8px 10px; border-radius:6px; white-space:pre-line; line-height:1.55; margin-top:6px;">${escapeHtml(q.desc)}</div>` : ''}
+            ${userNotes[q.uid] ? `<div style="font-size:13px; background:#eef7f4; border-left:3px solid #2b7a78; padding:6px 10px; border-radius:4px; margin-top:6px;">📝 筆記：${escapeHtml(userNotes[q.uid])}</div>` : ''}
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    return `
+      <div style="background:#183b35; color:#fff; padding:8px 14px; border-radius:8px; font-weight:700; margin:18px 0 10px; display:flex; justify-content:space-between; font-size:14.5px;">
+        <span>📍 ${gTitle}</span>
+        <span>共 ${items.length} 題${wrongInGroup > 0 ? `（錯題 ${wrongInGroup} 題）` : ''}</span>
+      </div>
+      ${cardsHtml}
+    `;
+  }).join('');
+}
+
+function toggleWrongFromDir(uid) {
+  if (savedWrongIds.has(uid)) {
+    removeWrongUid(uid);
+  } else {
+    addWrongUid(uid);
+  }
+  renderDirectory();
+}
+
+function resetToSetup() {
+  hideAllPanels();
+  document.getElementById('setup-panel').classList.remove('hidden');
+  refreshAllFilterUI();
+}
+
+function downloadWrongNotes() {
+  const lines = wrongRecords.map((r, i) => {
+    const q = r.question;
+    return `${i + 1}. [${q.category} - ${q.region}] (${q.source})\n   正解: ${q.answer}${q.zh ? '（' + q.zh + '）' : ''}\n   作答: ${r.chosen}${q.desc ? '\n   詳解: ' + q.desc.replace(/\n/g, ' / ') : ''}\n   圖片: ${q.img}`;
+  });
+  const blob = new Blob(["=== 解剖學跑台錯題本 ===\n\n" + lines.join("\n\n")], { type: "text/plain;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "anatomy_wrong_notes.txt";
+  a.click();
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+}
+
+// 個人筆記即時儲存與防止快捷鍵衝突
+const noteInputEl = document.getElementById('user-note-input');
+['keydown', 'keyup', 'keypress'].forEach(evt => {
+  noteInputEl.addEventListener(evt, e => e.stopPropagation());
+});
+noteInputEl.addEventListener('input', () => {
+  const q = currentPool[currentIndex];
+  if (!q) return;
+  const val = noteInputEl.value.trim();
+  if (val) {
+    userNotes[q.uid] = val;
+  } else {
+    delete userNotes[q.uid];
+  }
+  localStorage.setItem(NOTE_STORAGE_KEY, JSON.stringify(userNotes));
+  document.getElementById('user-note-status').textContent = val ? '✓ 已自動儲存' : '';
+});
+
+// 鍵盤快捷鍵
+document.addEventListener('keydown', (e) => {
+  if (!document.getElementById('quiz-panel').classList.contains('hidden')) {
+    if (quizMode === 'mc') {
+      if (['1', '2', '3', '4'].includes(e.key) && !answeredCurrent) {
+        const btns = document.querySelectorAll('.opt-btn');
+        if (btns[parseInt(e.key) - 1]) btns[parseInt(e.key) - 1].click();
+      } else if (e.key === 'Enter' && answeredCurrent) {
+        nextQuestion();
+      }
+    } else if (quizMode === 'spell') {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        if (!answeredCurrent) {
+          checkSpellingAnswer();
+        } else {
+          nextQuestion();
+        }
+      }
+    }
+  } else if (!document.getElementById('flashcard-panel').classList.contains('hidden')) {
+    if (e.code === 'Space') {
+      e.preventDefault();
+      flipFlashcard();
+    } else if (e.key === 'ArrowRight') {
+      nextFlashcard();
+    } else if (e.key === 'ArrowLeft') {
+      prevFlashcard();
+    }
+  }
+});
+
+// 初始化
+refreshAllFilterUI();
+</script>
+</body>
+</html>
